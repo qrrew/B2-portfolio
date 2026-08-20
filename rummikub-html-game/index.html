@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d2a1d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>루미큐브 · 가나다</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#07130d;
+  font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+  color:#f3ecdc;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+
+#fit{position:fixed;inset:0;overflow:hidden;
+  background:radial-gradient(120% 120% at 50% 0%,#123122 0%,#08170f 60%,#040b07 100%)}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;
+  overflow:hidden;background:#0c2418}
+
+.felt{position:absolute;inset:0;
+  background:
+    radial-gradient(110% 90% at 50% 18%,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 55%),
+    radial-gradient(130% 110% at 50% 40%,#1c6141 0%,#144832 45%,#0d3122 75%,#071d14 100%)}
+.felt::after{content:'';position:absolute;inset:0;opacity:.26;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.5'/></svg>")}
+.felt::before{content:'';position:absolute;inset:0;
+  box-shadow:inset 0 0 140px rgba(0,0,0,.62),inset 0 0 40px rgba(0,0,0,.35)}
+
+#top{position:absolute;left:0;top:0;width:100%;height:64px;display:flex;align-items:center;
+  gap:12px;padding:0 14px;z-index:20;
+  background:linear-gradient(#0b2418f2,#0b241899 70%,#0b241800);
+  border-bottom:1px solid rgba(232,193,79,.16)}
+#credit{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:12px;white-space:nowrap;
+  background:linear-gradient(rgba(232,193,79,.17),rgba(232,193,79,.06));
+  border:1px solid rgba(232,193,79,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 6px rgba(0,0,0,.3)}
+#credit .lbl{font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:rgba(255,231,170,.62)}
+#credit .sep{width:1px;height:15px;background:rgba(232,193,79,.42)}
+#credit .who{font-size:15.5px;font-weight:900;letter-spacing:-.6px;
+  background:linear-gradient(#fff8e4,#eecb62 58%,#c99a2c);-webkit-background-clip:text;background-clip:text;
+  color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+#oppRow{display:flex;gap:8px;align-items:center;flex:1;min-width:0}
+.opp{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;
+  background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);position:relative;
+  transition:box-shadow .25s,background .25s,transform .25s}
+.opp.act{background:rgba(232,193,79,.16);border-color:rgba(232,193,79,.55);
+  box-shadow:0 0 0 1px rgba(232,193,79,.25),0 0 18px rgba(232,193,79,.28);transform:translateY(-1px)}
+.opp .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:19px;
+  background:linear-gradient(160deg,#2f6d4c,#1a4230);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 3px rgba(0,0,0,.4)}
+.opp.me .av{background:linear-gradient(160deg,#c9973a,#8a5f18)}
+.opp .nm{font-size:14px;font-weight:700;letter-spacing:-.3px}
+.opp .cnt{font-size:12px;font-weight:800;color:#0c2418;background:#e8c14f;border-radius:8px;
+  padding:1px 7px;min-width:26px;text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.opp .think{position:absolute;right:-4px;top:-7px;font-size:12px;opacity:0;transition:opacity .2s}
+.opp.thinking .think{opacity:1;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+
+#poolBox{display:flex;align-items:center;gap:9px;padding:6px 14px 6px 10px;border-radius:12px;
+  background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.08)}
+.pool-ico{width:22px;height:30px;border-radius:5px;position:relative;
+  background:linear-gradient(160deg,#fffdf6,#e9dcc0);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.pool-ico i{position:absolute;inset:0;border-radius:5px;
+  background:linear-gradient(160deg,#f6efdc,#dccdac);z-index:-1}
+.pool-ico i:nth-child(1){transform:translate(-5px,3px) rotate(-8deg)}
+.pool-ico i:nth-child(2){transform:translate(5px,3px) rotate(8deg)}
+#poolBox .txt{line-height:1.15}
+#poolBox b{font-size:17px;font-weight:800;color:#ffd76a;display:block}
+#poolBox span{font-size:10px;opacity:.7}
+#topRight{display:flex;align-items:center;gap:8px}
+.icon-btn{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:16px;
+  background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.1);transition:.15s}
+.icon-btn:active{transform:scale(.92);background:rgba(232,193,79,.2)}
+
+#tableArea{position:absolute;left:0;top:64px;width:100%;height:398px;padding:8px 10px 4px;z-index:10}
+#board{width:100%;height:100%;display:flex;flex-wrap:wrap;align-content:flex-start;gap:13px 14px;
+  padding:10px;overflow-y:auto;overflow-x:hidden;border-radius:16px;
+  --tw:46px;--th:62px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 8px 24px rgba(0,0,0,.28);
+  scrollbar-width:thin;scrollbar-color:rgba(232,193,79,.45) transparent}
+#board.d1{--tw:41px;--th:55px}
+#board.d2{--tw:36px;--th:48px}
+#board::-webkit-scrollbar{width:8px}
+#board::-webkit-scrollbar-thumb{background:rgba(232,193,79,.4);border-radius:4px}
+#board.drop-on{box-shadow:inset 0 0 0 2px rgba(232,193,79,.45),inset 0 8px 24px rgba(0,0,0,.28)}
+#boardEmpty{position:absolute;left:0;right:0;top:46%;text-align:center;font-size:15px;
+  color:rgba(255,255,255,.26);font-weight:600;pointer-events:none;letter-spacing:-.3px}
+
+.set{display:flex;gap:3px;padding:7px 9px;border-radius:14px;position:relative;
+  background:linear-gradient(rgba(2,14,9,.5),rgba(2,14,9,.34));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 2px 6px rgba(0,0,0,.45),
+             0 4px 10px rgba(0,0,0,.35);
+  transition:box-shadow .18s,background .18s}
+.set.good{box-shadow:inset 0 0 0 1px rgba(126,240,175,.32),0 3px 10px rgba(0,0,0,.3),0 0 14px rgba(80,220,140,.12)}
+.set.bad{background:rgba(120,18,18,.42);
+  box-shadow:inset 0 0 0 1px rgba(255,110,110,.6),0 0 16px rgba(255,60,60,.22)}
+.set.hot{background:rgba(232,193,79,.16);box-shadow:inset 0 0 0 2px rgba(232,193,79,.6)}
+.set .badge{position:absolute;right:8px;top:-8px;font-size:9px;font-weight:800;padding:1px 6px;
+  border-radius:7px;letter-spacing:-.4px;background:#e8c14f;color:#20180a;
+  box-shadow:0 1px 3px rgba(0,0,0,.4);opacity:.92}
+.set.bad .badge{background:#ff7b7b;color:#2a0808}
+
+.tile{position:relative;width:var(--tw,46px);height:var(--th,62px);flex:0 0 auto;
+  border-radius:calc(var(--tw,46px)*.17);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;user-select:none;touch-action:none;
+  background:linear-gradient(158deg,#fffdf7 0%,#fbf5e7 42%,#f0e6d0 78%,#e6d8bc 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2px 4px rgba(122,96,58,.3),
+             inset -1.5px 0 3px rgba(122,96,58,.12),0 2px 4px rgba(0,0,0,.38);
+  transition:transform .13s cubic-bezier(.34,1.56,.64,1),box-shadow .13s,filter .13s}
+.tile .glyph{font-size:calc(var(--th,62px)*.46);font-weight:800;line-height:.98;letter-spacing:-2px;
+  text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.tile .mk{width:calc(var(--tw,46px)*.19);height:calc(var(--tw,46px)*.19);border-radius:50%;
+  border:1.5px solid currentColor;opacity:.42;margin-top:calc(var(--th,62px)*.05)}
+.tile.c-r{color:#cc0b2c}.tile.c-b{color:#1360c4}.tile.c-k{color:#20242c}.tile.c-o{color:#ef8f08}
+.tile.joker{color:#cc0b2c}
+.tile.joker svg{width:calc(var(--th,62px)*.58);height:calc(var(--th,62px)*.58);display:block}
+.tile.sel{transform:translateY(-9px);
+  box-shadow:0 0 0 2.5px #ffd76a,0 10px 14px rgba(0,0,0,.45),inset 0 1.5px 0 rgba(255,255,255,.95)}
+.tile.pop{animation:selpop .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes selpop{0%{transform:translateY(0) scale(1)}
+  45%{transform:translateY(-15px) scale(1.09)}100%{transform:translateY(-9px) scale(1)}}
+.tile.fresh{animation:landing .34s cubic-bezier(.2,1.5,.5,1) both}
+.tile.fresh::after{content:'';position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 0 2px rgba(255,215,106,.9),0 0 16px rgba(255,205,80,.55);animation:fadeout 1.6s .35s forwards}
+.tile.mine{box-shadow:0 0 0 2px rgba(255,213,100,.85),0 3px 6px rgba(0,0,0,.4),
+  inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2px 4px rgba(122,96,58,.3)}
+@keyframes landing{0%{transform:translateY(-26px) scale(1.14);opacity:0}60%{opacity:1}100%{transform:none}}
+@keyframes fadeout{to{opacity:0}}
+#dragLayer{position:absolute;inset:0;pointer-events:none;z-index:90}
+#dragLayer .tile{position:absolute;transition:none;
+  box-shadow:0 16px 24px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,255,255,.95)}
+.ph{width:7px;align-self:stretch;border-radius:4px;flex:0 0 auto;
+  background:linear-gradient(#ffe79a,#e0a92a);box-shadow:0 0 10px rgba(255,207,90,.85)}
+
+#bottom{position:absolute;left:0;bottom:0;width:100%;height:258px;display:flex;z-index:15;
+  background:linear-gradient(#00000000,#04120c 24%)}
+#rackPanel{flex:1;min-width:0;margin:6px 0 8px 10px;border-radius:16px;padding:8px 10px 10px;position:relative;
+  background:linear-gradient(#8d5c2e 0%,#6b4220 18%,#4d2f16 62%,#38200f 100%);
+  box-shadow:0 -3px 0 rgba(255,255,255,.09) inset,0 8px 20px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.5)}
+#rackPanel::before{content:'';position:absolute;inset:0;border-radius:16px;pointer-events:none;opacity:.45;
+  background:repeating-linear-gradient(93deg,rgba(0,0,0,.08) 0 2px,rgba(255,255,255,.04) 2px 5px,rgba(0,0,0,0) 5px 11px)}
+#rackHead{display:flex;align-items:center;gap:10px;height:22px;padding:0 4px 0 6px;position:relative}
+#rackHead .ttl{font-size:12px;font-weight:800;color:#f5e0b4;letter-spacing:-.3px;text-shadow:0 1px 1px rgba(0,0,0,.6)}
+#rackHead .sub{font-size:11px;color:rgba(240,214,164,.45);font-weight:600}
+#meldWarn{margin-left:auto;font-size:11px;font-weight:800;padding:2px 9px;border-radius:8px;
+  background:rgba(0,0,0,.38);color:#ffd76a;border:1px solid rgba(232,193,79,.35)}
+#meldWarn.ok{color:#8ff0b6;border-color:rgba(120,240,170,.4)}
+#rack{--tw:56px;--th:76px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;
+  height:184px;padding:9px 10px;border-radius:12px;position:relative;overflow-y:auto;
+  background:linear-gradient(#301c0c,#241408 55%,#1b0f06);
+  box-shadow:inset 0 8px 16px rgba(0,0,0,.65),inset 0 -2px 0 rgba(255,255,255,.05);
+  scrollbar-width:thin;scrollbar-color:rgba(232,193,79,.35) transparent}
+#rack.many{--tw:48px;--th:65px}
+#rack.drop-on{box-shadow:inset 0 0 0 2px rgba(232,193,79,.5),inset 0 8px 16px rgba(0,0,0,.65)}
+#rack::-webkit-scrollbar{width:7px}
+#rack::-webkit-scrollbar-thumb{background:rgba(232,193,79,.35);border-radius:4px}
+
+#actionPanel{width:242px;padding:8px 10px 10px 8px;display:flex;flex-direction:column;gap:6px}
+.btn{height:42px;border-radius:13px;font-size:15px;font-weight:800;letter-spacing:-.4px;
+  display:flex;align-items:center;justify-content:center;gap:7px;position:relative;
+  background:linear-gradient(#3b4a41,#26332c);color:#e9e2d2;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 3px 0 rgba(0,0,0,.45),0 5px 10px rgba(0,0,0,.35);
+  transition:transform .1s,box-shadow .1s,filter .15s}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 rgba(0,0,0,.45)}
+.btn .ic{font-size:14px;opacity:.9}
+.btn.row{flex:0 0 42px}
+.btn.gold{background:linear-gradient(#f0cf72,#c99a2c);color:#2a1e05;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #7d5c12,0 5px 12px rgba(0,0,0,.4)}
+.btn.gold:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 #7d5c12}
+.btn.green{background:linear-gradient(#5fcd8b,#2c8a55);color:#062a15;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 0 #1c6039,0 5px 14px rgba(0,0,0,.4)}
+.btn.green:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 #1c6039}
+.btn.big{height:58px;font-size:18px}
+.btn[disabled]{filter:grayscale(.75) brightness(.6);pointer-events:none}
+.btn.pulse{animation:pulse 1.7s infinite}
+@keyframes pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.17)}}
+.row2{display:flex;gap:6px}
+.row2 .btn{flex:1;font-size:13.5px;gap:5px}
+.sortRow{display:flex;gap:6px}
+.sortBtn{flex:1;height:52px;flex-direction:column;gap:4px;padding:6px 0 5px}
+.sortIco{display:flex;gap:2px}
+.sortIco i{width:15px;height:20px;border-radius:4px;font-style:normal;font-size:10.5px;font-weight:800;
+  display:grid;place-items:center;background:linear-gradient(#fffdf7,#efe3c9);
+  box-shadow:0 1px 2px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.9)}
+.sortLb{font-size:11px;font-weight:700;opacity:.8;letter-spacing:-.3px}
+.tc-r{color:#cc0b2c}.tc-b{color:#1360c4}.tc-k{color:#20242c}.tc-o{color:#ef8f08}
+#rack .tile.gapl{margin-left:16px}
+
+#toast{position:absolute;left:50%;top:398px;transform:translate(-50%,10px);z-index:80;
+  padding:9px 20px;border-radius:12px;font-size:14px;font-weight:700;letter-spacing:-.3px;
+  background:rgba(8,22,15,.94);border:1px solid rgba(232,193,79,.4);color:#ffe9b0;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.22s;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.err{border-color:rgba(255,120,120,.6);color:#ffcccc}
+#banner{position:absolute;left:0;top:200px;width:100%;text-align:center;z-index:85;pointer-events:none;
+  font-size:44px;font-weight:900;letter-spacing:-2px;opacity:0;
+  color:#fff3d0;text-shadow:0 4px 22px rgba(0,0,0,.75),0 0 40px rgba(255,215,110,.45)}
+#banner.on{animation:bann 1.4s ease-out}
+@keyframes bann{0%{opacity:0;transform:scale(.72)}18%{opacity:1;transform:scale(1)}
+  74%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.08)}}
+.shake{animation:shk .38s}
+@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}
+  40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+.modal{position:absolute;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  background:rgba(3,12,8,.78)}
+.modal.on{display:flex;animation:mfade .25s}
+@keyframes mfade{from{opacity:0}to{opacity:1}}
+.card{width:600px;max-height:660px;overflow-y:auto;border-radius:22px;padding:26px 30px 24px;position:relative;
+  background:linear-gradient(#1b4230,#123024 60%,#0d2419);
+  border:1px solid rgba(232,193,79,.3);box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.1);
+  animation:mup .3s cubic-bezier(.2,1.2,.4,1)}
+@keyframes mup{from{transform:translateY(26px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.card{scrollbar-width:thin;scrollbar-color:rgba(232,193,79,.4) transparent}
+.card::-webkit-scrollbar{width:8px}
+.card::-webkit-scrollbar-thumb{background:rgba(232,193,79,.4);border-radius:4px}
+.card::-webkit-scrollbar-track{background:transparent}
+.card h2{font-size:26px;font-weight:900;letter-spacing:-1px;margin-bottom:4px;color:#ffe9b0}
+.card h3{font-size:15px;font-weight:800;color:#ffd76a;margin:15px 0 5px;letter-spacing:-.4px}
+.card p,.card li{font-size:13.5px;line-height:1.72;color:#dfd8c6}
+.card ul{padding-left:17px}
+.card b{color:#fff0c8}
+.card .close{position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:10px;
+  background:rgba(0,0,0,.3);display:grid;place-items:center;font-size:16px}
+.hr{height:1px;background:linear-gradient(90deg,transparent,rgba(232,193,79,.35),transparent);margin:16px 0}
+.opt{display:flex;align-items:center;gap:10px;margin:9px 0}
+.opt .lb{width:96px;font-size:13px;font-weight:700;color:#cfe7d8}
+.seg{display:flex;gap:5px;flex:1}
+.seg button{flex:1;height:36px;border-radius:10px;font-size:13px;font-weight:700;
+  background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);transition:.15s}
+.seg button.on{background:linear-gradient(#f0cf72,#c99a2c);color:#2a1e05;border-color:transparent;
+  box-shadow:0 2px 8px rgba(232,193,79,.35)}
+.tilePrev{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 2px;--tw:34px;--th:46px}
+.tilePrev .tile{cursor:default}
+table.score{width:100%;border-collapse:collapse;margin-top:8px}
+table.score th,table.score td{padding:9px 8px;font-size:14px;text-align:left;
+  border-bottom:1px solid rgba(255,255,255,.09)}
+table.score th{font-size:11px;color:#9fc4ae;font-weight:700}
+table.score td.n{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+table.score tr.win td{color:#ffe07a}
+.plus{color:#8ff0b6}.minus{color:#ff9a9a}
+
+#modalStart .card{width:640px;text-align:center;padding-top:34px}
+.logo{font-size:58px;font-weight:900;letter-spacing:-4px;line-height:1;
+  background:linear-gradient(#fff6dc,#e8c14f 55%,#a97c1c);-webkit-background-clip:text;background-clip:text;
+  color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.5))}
+.logoSub{font-size:13px;font-weight:800;letter-spacing:6px;color:#8fd0a8;margin-top:9px}
+.startTiles{display:flex;justify-content:center;gap:6px;margin:20px 0 6px;--tw:44px;--th:60px}
+.startTiles .tile{animation:float 3s ease-in-out infinite;cursor:default}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#rotate{position:fixed;inset:0;z-index:999;display:none;flex-direction:column;align-items:center;
+  justify-content:center;gap:18px;background:#07130d;color:#e8c14f;font-size:19px;font-weight:800}
+#rotate .ph2{width:64px;height:110px;border:4px solid #e8c14f;border-radius:12px;animation:rot 2.2s ease-in-out infinite}
+@keyframes rot{0%,40%{transform:rotate(0)}70%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#rotate{display:flex}}
+</style>
+</head>
+<body>
+<div id="fit">
+  <div id="stage">
+    <div class="felt"></div>
+
+    <header id="top">
+      <div id="credit">
+        <span class="lbl">포트폴리오</span><span class="sep"></span><span class="who">서재하</span>
+      </div>
+      <div id="oppRow"></div>
+      <div id="poolBox">
+        <div class="pool-ico"><i></i><i></i></div>
+        <div class="txt"><b id="poolCount">0</b><span>남은 타일</span></div>
+      </div>
+      <div id="topRight">
+        <button class="icon-btn" id="btnRules">?</button>
+        <button class="icon-btn" id="btnSet">⚙</button>
+      </div>
+    </header>
+
+    <section id="tableArea">
+      <div id="board"></div>
+      <div id="boardEmpty">타일을 이곳으로 끌어와 조합을 만드세요</div>
+    </section>
+
+    <footer id="bottom">
+      <div id="rackPanel">
+        <div id="rackHead">
+          <span class="ttl">내 타일</span>
+          <span class="sub">탭 = 한 장 · 꾹 = 이어진 조합 · 끌기 = 이동</span>
+          <span id="meldWarn">첫 등록 30점 필요</span>
+        </div>
+        <div id="rack"></div>
+      </div>
+      <div id="actionPanel">
+        <div class="sortRow">
+          <button class="btn sortBtn" id="btnSortRun">
+            <span class="sortIco"><i class="tc-b">가</i><i class="tc-b">나</i><i class="tc-b">다</i></span>
+            <span class="sortLb">연속 정리</span>
+          </button>
+          <button class="btn sortBtn" id="btnSortGrp">
+            <span class="sortIco"><i class="tc-r">가</i><i class="tc-b">가</i><i class="tc-k">가</i></span>
+            <span class="sortLb">글자 정리</span>
+          </button>
+        </div>
+        <button class="btn row gold" id="btnAuto"><span class="ic">✦</span>자동 배치</button>
+        <div class="row2">
+          <button class="btn row" id="btnUndo"><span class="ic">↶</span>되돌리기</button>
+          <button class="btn row" id="btnDraw"><span class="ic">＋</span>타일 뽑기</button>
+        </div>
+        <button class="btn big green" id="btnEnd">턴 종료</button>
+      </div>
+    </footer>
+
+    <div id="dragLayer"></div>
+    <div id="toast"></div>
+    <div id="banner"></div>
+
+    <div class="modal on" id="modalStart"><div class="card">
+      <div class="logo">루미큐브</div>
+      <div class="logoSub">가 나 다 에 디 션</div>
+      <div class="startTiles" id="startTiles"></div>
+      <div class="hr"></div>
+      <div class="opt"><span class="lb">참가 인원</span>
+        <div class="seg" id="segPlayers">
+          <button data-v="2">2인</button><button data-v="3">3인</button><button data-v="4" class="on">4인</button>
+        </div></div>
+      <div class="opt"><span class="lb">난이도</span>
+        <div class="seg" id="segDiff">
+          <button data-v="easy">쉬움</button><button data-v="normal" class="on">보통</button><button data-v="hard">어려움</button>
+        </div></div>
+      <div class="opt"><span class="lb">효과음</span>
+        <div class="seg" id="segSound">
+          <button data-v="1" class="on">켜기</button><button data-v="0">끄기</button>
+        </div></div>
+      <div class="hr"></div>
+      <button class="btn big green" id="btnStart" style="width:100%">게임 시작</button>
+      <button class="btn row" id="btnRules2" style="width:100%;margin-top:8px">규칙 보기</button>
+      <p style="margin-top:14px;font-size:12px;opacity:.55" id="statLine"></p>
+    </div></div>
+
+    <div class="modal" id="modalRules"><div class="card">
+      <button class="close" data-close>✕</button>
+      <h2>규칙</h2>
+      <p style="opacity:.72;font-size:12.5px">숫자 대신 한글 순서를 씁니다 · 가=1 … 파=13</p>
+      <div class="tilePrev" id="rulePrev"></div>
+      <h3>목표</h3>
+      <p>손에 든 타일을 가장 먼저 모두 내려놓으면 승리합니다.</p>
+      <h3>조합 만들기</h3>
+      <ul>
+        <li><b>연속</b> — 같은 색으로 이어지는 글자 3장 이상 (예: 빨강 마·바·사)</li>
+        <li><b>같은 글자</b> — 색이 모두 다른 같은 글자 3~4장 (예: 자 빨강·파랑·검정)</li>
+      </ul>
+      <h3>내려놓기</h3>
+      <p>점수 제한은 <b>없습니다</b>. 첫 턴부터 올바른 조합이면 무엇이든 내려놓을 수 있고,
+         처음부터 판 위의 조합을 자유롭게 쪼개고 붙일 수 있습니다.</p>
+      <h3>판 조작</h3>
+      <p><b>턴을 끝낼 때 판의 모든 조합이 올바른 상태</b>여야 하고,
+         내 손에서 최소 1장은 새로 내려놓아야 합니다. 판의 타일을 손으로 가져올 수는 없습니다.</p>
+      <h3>조커</h3>
+      <p>어떤 색·글자로도 쓸 수 있습니다. 게임이 끝났을 때 손에 남아 있으면 30점 벌점입니다.</p>
+      <h3>점수</h3>
+      <p>먼저 다 내려놓은 사람이 승리하고 나머지 사람의 남은 타일 합계만큼 얻습니다.
+         진 사람은 자기 손패 합계만큼 잃습니다.</p>
+      <h3>조작</h3>
+      <p>타일을 <b>끌어서</b> 옮기고, <b>탭</b>하면 여러 장을 골라 한 번에 옮길 수 있습니다.
+         타일을 <b>꾹 누르면</b> 옆으로 이어지는 조합(같은 글자 · 같은 색 연속)이
+         한 장씩 차례로 함께 선택됩니다. 그대로 끌면 통째로 옮겨집니다.
+         <b>자동 배치</b>는 지금 낼 수 있는 최선의 수를 대신 놓아 줍니다.</p>
+      <h3>정리 버튼</h3>
+      <ul>
+        <li><b>연속 정리(가나다)</b> — 같은 색으로 이어지는 덩어리를 찾아 앞으로 모읍니다.</li>
+        <li><b>글자 정리(가가가)</b> — 색이 다른 같은 글자 덩어리를 찾아 앞으로 모읍니다.</li>
+      </ul>
+      <p>완성된 덩어리는 사이를 띄워 보여 주므로 무엇을 낼 수 있는지 한눈에 보입니다.</p>
+    </div></div>
+
+    <div class="modal" id="modalSet"><div class="card" style="width:520px">
+      <button class="close" data-close>✕</button>
+      <h2>설정</h2>
+      <div class="opt"><span class="lb">효과음</span>
+        <div class="seg" id="segSound2">
+          <button data-v="1">켜기</button><button data-v="0">끄기</button>
+        </div></div>
+      <div class="opt"><span class="lb">조합 도우미</span>
+        <div class="seg" id="segHelp">
+          <button data-v="1">표시</button><button data-v="0">숨김</button>
+        </div></div>
+      <div class="opt"><span class="lb">AI 속도</span>
+        <div class="seg" id="segSpeed">
+          <button data-v="fast">빠름</button><button data-v="normal">보통</button><button data-v="slow">느긋</button>
+        </div></div>
+      <div class="opt"><span class="lb">행운 배분</span>
+        <div class="seg" id="segLucky">
+          <button data-v="1">켜기</button><button data-v="0">끄기</button>
+        </div></div>
+      <div class="hr"></div>
+      <button class="btn row" id="btnNewGame" style="width:100%">새 게임 시작</button>
+    </div></div>
+
+    <div class="modal" id="modalResult"><div class="card" style="width:560px">
+      <h2 id="resTitle">게임 종료</h2>
+      <p id="resSub" style="opacity:.75"></p>
+      <table class="score"><thead><tr><th>순위</th><th>플레이어</th>
+        <th style="text-align:right">남은 타일</th><th style="text-align:right">점수</th></tr></thead>
+      <tbody id="resBody"></tbody></table>
+      <div class="hr"></div>
+      <button class="btn big green" id="btnAgain" style="width:100%">다시 하기</button>
+    </div></div>
+
+  </div>
+</div>
+<div id="rotate"><div class="ph2"></div><div>기기를 가로로 돌려주세요</div></div>
+<script>
+'use strict';
+const LETTERS = ['가','나','다','라','마','바','사','아','자','차','카','타','파'];
+const COLS    = ['r','b','k','o'];
+
+const MAXV = 13;
+const HAND0 = 14;
+
+const JOKER_PENALTY = 30;
+const AVATARS = ['🙂','🐻','🦊','🐼'];
+const AINAMES = ['가온','나래','다솜'];
+
+let TILES = [];
+
+function buildDeck(){
+  TILES = []; const deck = []; let id = 0;
+  for (let copy=0; copy<2; copy++)
+    for (let c=0; c<4; c++)
+      for (let v=1; v<=MAXV; v++){ TILES[id] = {id,c,v,j:false}; deck.push(id); id++; }
+  for (let k=0; k<2; k++){ TILES[id] = {id,c:-1,v:0,j:true}; deck.push(id); id++; }
+  return deck;
+}
+const tileValue = id => TILES[id].j ? JOKER_PENALTY : TILES[id].v;
+
+function shuffle(a){
+  for (let i=a.length-1; i>0; i--){ const j = (Math.random()*(i+1))|0; const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+const G = {
+  players: [],
+  board: [],
+  pool: [],
+  myDraws: [],
+  cur: 0,
+  running: false,
+  over: false,
+  passes: 0,
+  settings: { players:4, diff:'normal', sound:true, help:true, speed:'normal', lucky:true },
+  stats: { games:0, wins:0 }
+};
+let TURN = null;
+let BUSY = false;
+
+const me = () => G.players[0];
+const isMyTurn = () => G.running && !G.over && G.cur === 0 && !BUSY;
+
+function loadPrefs(){
+  try {
+    const s = JSON.parse(localStorage.getItem('rummi_ko') || '{}');
+    if (s.settings) Object.assign(G.settings, s.settings);
+    if (s.stats) Object.assign(G.stats, s.stats);
+  } catch(e){}
+}
+function savePrefs(){
+  try { localStorage.setItem('rummi_ko', JSON.stringify({settings:G.settings, stats:G.stats})); } catch(e){}
+}
+
+const Sfx = (function(){
+  let ctx = null;
+  function ac(){
+    if (!ctx){ const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = new AC(); }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function blip(freq, dur, vol, lpf, slide, delay){
+    if (!G.settings.sound) return;
+    const c = ac(); if (!c) return;
+    const t = c.currentTime + (delay||0);
+    const o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
+    o.type = 'sine'; o.frequency.setValueAtTime(freq, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(50, freq*slide), t+dur);
+    f.type = 'lowpass'; f.frequency.value = lpf || 1500; f.Q.value = 0.5;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.018);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(f); f.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t + dur + 0.03);
+  }
+  return {
+    pick(){ blip(430, 0.10, 0.055, 1100, 1.06); },
+    chain(i){ blip(392 + Math.min(i,8)*46, 0.13, 0.05, 1600); },
+    drop(){ blip(300, 0.16, 0.075, 900, 0.86); },
+    good(){ blip(520, 0.20, 0.05, 1500); blip(784, 0.24, 0.04, 1700, 1, 0.07); },
+    bad(){  blip(190, 0.30, 0.07, 620, 0.82); },
+    deal(){ blip(360, 0.13, 0.05, 950, 0.9); },
+    turn(){ blip(392, 0.26, 0.05, 1300); blip(587, 0.30, 0.035, 1500, 1, 0.10); },
+    win(){  [523,659,784,1046].forEach((f,i)=>blip(f, 0.5, 0.055, 2000, 1, i*0.13)); },
+    lose(){ [392,330,262].forEach((f,i)=>blip(f, 0.55, 0.05, 900, 1, i*0.15)); },
+    resume(){ ac(); }
+  };
+})();
+
+function analyzeSet(ids){
+  const n = ids.length;
+  if (n < 3) return {ok:false, why:'3장 이상 필요'};
+  if (n > MAXV) return {ok:false, why:'너무 많음'};
+  const reals = [], joks = [];
+  for (const id of ids) (TILES[id].j ? joks : reals).push(id);
+  if (joks.length > 2 || reals.length === 0) return {ok:false, why:'조커 과다'};
+  let best = null;
+
+  if (n <= 4){
+    const v0 = TILES[reals[0]].v; let ok = true; const seen = {};
+    for (const id of reals){
+      const T = TILES[id];
+      if (T.v !== v0 || seen[T.c]) { ok = false; break; }
+      seen[T.c] = 1;
+    }
+    if (ok) best = {ok:true, type:'group', v:v0, points:v0*n};
+  }
+  const c0 = TILES[reals[0]].c; let same = true; const vs = [];
+  for (const id of reals){ const T = TILES[id]; if (T.c !== c0){ same = false; break; } vs.push(T.v); }
+  if (same){
+    vs.sort((a,b)=>a-b);
+    let dup = false;
+    for (let i=1;i<vs.length;i++) if (vs[i] === vs[i-1]) dup = true;
+    if (!dup){
+      const mn = vs[0], mx = vs[vs.length-1];
+      if (mx - mn + 1 <= n){
+        const sHi = Math.min(mn, MAXV - n + 1), sLo = Math.max(1, mx - n + 1);
+        if (sLo <= sHi){
+          const s = sHi, pts = n*s + n*(n-1)/2;
+          if (!best || pts > best.points) best = {ok:true, type:'run', c:c0, start:s, points:pts};
+        }
+      }
+    }
+  }
+  return best || {ok:false, why:'올바른 조합 아님'};
+}
+
+function normalizeSet(ids){
+  const a = analyzeSet(ids);
+  if (!a.ok) return ids.slice();
+  const reals = ids.filter(i => !TILES[i].j), joks = ids.filter(i => TILES[i].j);
+  if (a.type === 'group'){
+    reals.sort((x,y) => TILES[x].c - TILES[y].c);
+    return reals.concat(joks);
+  }
+  const byV = {}; for (const id of reals) byV[TILES[id].v] = id;
+  const out = []; let ji = 0;
+  for (let i=0;i<ids.length;i++){
+    const v = a.start + i;
+    out.push(byV[v] != null ? byV[v] : joks[ji++]);
+  }
+  return out;
+}
+const handSum = h => h.reduce((s,id)=>s+tileValue(id), 0);
+
+const RSL = [], RSI = new Int8Array(27).fill(-1);
+(function(){
+  for (let a=0;a<=2;a++) for (let b=0;b<=2;b++) for (let d=0;d<=2;d++)
+    if (a+b+d <= 2){ RSI[a*9+b*3+d] = RSL.length; RSL.push([a,b,d]); }
+})();
+const DIVC = [1,10,100,1000];
+
+function groupFeasible(tot, mg){
+  if (tot === 0) return mg === 0;
+  for (let k = Math.max(1,mg); k <= 4; k++) if (3*k <= tot && tot <= 4*k) return true;
+  return false;
+}
+function pruneMap(m, keep){
+  const arr = Array.from(m.entries());
+  arr.sort((a,b)=>b[1].sc - a[1].sc);
+  m.clear();
+  for (let i=0;i<keep && i<arr.length;i++) m.set(arr[i][0], arr[i][1]);
+}
+
+function solveBoard(boardSets, handIds, opt){
+  opt = opt || {};
+  const W  = opt.weight || (v => v + 2);
+  const JW = (opt.jokerWeight != null) ? opt.jokerWeight : 4;
+
+  const bc = [], tc = [];
+  for (let c=0;c<4;c++){ bc.push(new Int8Array(MAXV+2)); tc.push(new Int8Array(MAXV+2)); }
+  const bagB = {}, bagH = {}, jokB = [], jokH = [];
+  for (const s of boardSets) for (const id of s){
+    const T = TILES[id];
+    if (T.j) jokB.push(id);
+    else { bc[T.c][T.v]++; tc[T.c][T.v]++; (bagB[T.c*16+T.v] = bagB[T.c*16+T.v] || []).push(id); }
+  }
+  for (const id of handIds){
+    const T = TILES[id];
+    if (T.j) jokH.push(id);
+    else { tc[T.c][T.v]++; (bagH[T.c*16+T.v] = bagH[T.c*16+T.v] || []).push(id); }
+  }
+  const JB = jokB.length, JT = Math.min(2, jokB.length + jokH.length);
+
+  const layers = [];
+  let start = new Map(); start.set(0, {sc:0, from:-1, act:null});
+  layers.push(start);
+
+  for (let v=1; v<=MAXV; v++){
+    for (let c=0; c<4; c++){
+      const prev = layers[layers.length-1];
+      const out = new Map();
+      const tot = tc[c][v], mnd = bc[c][v], div = DIVC[c];
+      for (const ent of prev){
+        const key = ent[0], e = ent[1];
+        let k = key;
+        const mg = k % 3;  k = (k - mg) / 3;
+        const S  = k % 9;  k = (k - S) / 9;
+        const jk = k % 3;  const st = (k - jk) / 3;
+        const si = (((st / div) | 0) % 10);
+        const rs = RSL[si], a = rs[0], b = rs[1], d = rs[2];
+        const need = a + b + d;
+        const maxX = need < tot ? need : tot;
+        for (let x=0; x<=maxX; x++){
+          const jx = need - x;
+          if (jk + jx > JT) continue;
+          for (let y=0; x+y<=tot; y++){
+            const jyMax = JT - jk - jx;
+            for (let jy=0; jy<=jyMax; jy++){
+              const nA = y + jy;
+              if (nA + a > 2) continue;
+              const jkNew = jk + jx + jy;
+              const contMax = Math.min(b + d, 2 - nA - a);
+              for (let g=0; x+y+g<=tot; g++){
+                const u = x + y + g;
+                if (u < mnd) continue;
+                const nS = S + g; if (nS > 8) continue;
+                const nMg = g > mg ? g : mg;
+                const sc = e.sc + (u - mnd) * W(v);
+                for (let cont=0; cont<=contMax; cont++){
+                  const nsi = RSI[nA*9 + a*3 + cont];
+                  const nst = st + (nsi - si) * div;
+                  const nk = ((nst*3 + jkNew)*9 + nS)*3 + nMg;
+                  const old = out.get(nk);
+                  if (!old || old.sc < sc)
+                    out.set(nk, {sc:sc, from:key, act:{x:x,y:y,jy:jy,g:g,cont:cont}});
+                }
+              }
+            }
+          }
+        }
+      }
+      if (out.size === 0) return null;
+      if (out.size > 40000) pruneMap(out, 16000);
+      layers.push(out);
+    }
+    const prev = layers[layers.length-1];
+    const out = new Map();
+    for (const ent of prev){
+      const key = ent[0], e = ent[1];
+      let k = key;
+      const mg = k % 3;  k = (k - mg) / 3;
+      const S  = k % 9;  k = (k - S) / 9;
+      const jk = k % 3;  const st = (k - jk) / 3;
+      for (let jg=0; jk+jg<=JT; jg++){
+        if (!groupFeasible(S + jg, mg)) continue;
+        const nk = (st*3 + (jk+jg)) * 27;
+        const old = out.get(nk);
+        if (!old || old.sc < e.sc) out.set(nk, {sc:e.sc, from:key, act:{jg:jg}});
+      }
+    }
+    if (out.size === 0) return null;
+    if (out.size > 40000) pruneMap(out, 16000);
+    layers.push(out);
+  }
+
+  const last = layers[layers.length-1];
+  let bestKey = -1, bestSc = -1;
+  for (const ent of last){
+    let k = ent[0];
+    const mg = k % 3;  k = (k - mg) / 3;
+    const S  = k % 9;  k = (k - S) / 9;
+    const jk = k % 3;  const st = (k - jk) / 3;
+    if (st !== 0) continue;
+    if (jk < JB) continue;
+    const sc = ent[1].sc + Math.max(0, jk - JB) * JW;
+    if (sc > bestSc){ bestSc = sc; bestKey = ent[0]; }
+  }
+  if (bestKey < 0) return null;
+
+  const acts = new Array(layers.length);
+  let key = bestKey;
+  for (let L = layers.length-1; L >= 1; L--){
+    const e = layers[L].get(key);
+    if (!e) return null;
+    acts[L] = e.act; key = e.from;
+  }
+
+  try {
+    const openA=[[],[],[],[]], openB=[[],[],[],[]], openC=[[],[],[],[]];
+    const result = [];
+    const takeReal = (c,v) => {
+      const kk = c*16+v; const b = bagB[kk];
+      if (b && b.length) return b.pop();
+      const h = bagH[kk];
+      if (!h || !h.length) throw 0;
+      return h.pop();
+    };
+    const takeJok = () => { if (jokB.length) return jokB.pop(); if (!jokH.length) throw 0; return jokH.pop(); };
+
+    for (let v=1; v<=MAXV; v++){
+      const gAl = [0,0,0,0];
+      for (let c=0;c<4;c++){
+        const act = acts[(v-1)*5 + 1 + c];
+        const A = openA[c], B = openB[c], C = openC[c];
+        const ext = A.concat(B, C);
+        let xi = act.x;
+        for (let i=0;i<ext.length;i++){
+          ext[i].push(xi > 0 ? (xi--, takeReal(c,v)) : takeJok());
+        }
+        const freed = B.concat(C), nC = [];
+        for (let i=0;i<freed.length;i++){
+          if (i < act.cont) nC.push(freed[i]); else result.push(freed[i]);
+        }
+        const nB = A.slice(), nA = [];
+        for (let i=0;i<act.y;i++)  nA.push([takeReal(c,v)]);
+        for (let i=0;i<act.jy;i++) nA.push([takeJok()]);
+        openA[c]=nA; openB[c]=nB; openC[c]=nC;
+        gAl[c] = act.g;
+      }
+      const jg = acts[(v-1)*5 + 5].jg;
+      const S = gAl[0]+gAl[1]+gAl[2]+gAl[3];
+      if (S + jg > 0){
+        const mg = Math.max(gAl[0],gAl[1],gAl[2],gAl[3]);
+        let k = Math.max(1, mg);
+        while (k <= 4 && !(3*k <= S+jg && S+jg <= 4*k)) k++;
+        if (k > 4) return null;
+        const groups = []; for (let i=0;i<k;i++) groups.push([]);
+        const order = [0,1,2,3].sort((p,q)=>gAl[q]-gAl[p]);
+        for (const cc of order){
+          for (let i=0;i<gAl[cc];i++){
+            let pick = null;
+            for (const gr of groups){
+              if (gr.length >= 4) continue;
+              let has = false;
+              for (const id of gr) if (TILES[id].c === cc) { has = true; break; }
+              if (has) continue;
+              if (!pick || gr.length < pick.length) pick = gr;
+            }
+            if (!pick) return null;
+            pick.push(takeReal(cc,v));
+          }
+        }
+        for (let i=0;i<jg;i++){
+          let pick = null;
+          for (const gr of groups){
+            if (gr.length >= 4) continue;
+            if (!pick || gr.length < pick.length) pick = gr;
+          }
+          if (!pick) return null;
+          pick.push(takeJok());
+        }
+        for (const gr of groups) result.push(gr);
+      }
+    }
+    for (let c=0;c<4;c++) if (openA[c].length || openB[c].length || openC[c].length) return null;
+
+    const seen = new Set();
+    for (const s of result){
+      if (!analyzeSet(s).ok) return null;
+      for (const id of s){ if (seen.has(id)) return null; seen.add(id); }
+    }
+    for (const s of boardSets) for (const id of s) if (!seen.has(id)) return null;
+    const handSet = new Set(handIds), used = [];
+    seen.forEach(id => { if (handSet.has(id)) used.push(id); });
+    return { sets: result.map(normalizeSet), used: used, score: bestSc };
+  } catch(err){ return null; }
+}
+
+function simpleMove(boardSets, handIds, allowAppend){
+  const board = boardSets.map(s => s.slice());
+  const r = solveBoard([], handIds, {});
+  const newSets = (r && r.sets.length) ? r.sets.map(s=>s.slice()) : [];
+  const usedSet = new Set();
+  for (const s of newSets) for (const id of s) usedSet.add(id);
+  let rest = handIds.filter(id => !usedSet.has(id));
+  if (allowAppend){
+    let go = true;
+    while (go){
+      go = false;
+      for (let i=0;i<rest.length;i++){
+        const id = rest[i];
+        let done = false;
+        for (const s of board){
+          if (s.length >= MAXV) continue;
+          const cand = s.concat([id]);
+          if (analyzeSet(cand).ok){ s.push(id); usedSet.add(id); done = true; break; }
+        }
+        if (!done && newSets.length){
+          for (const s of newSets){
+            if (s.length >= MAXV) continue;
+            const cand = s.concat([id]);
+            if (analyzeSet(cand).ok){ s.push(id); usedSet.add(id); done = true; break; }
+          }
+        }
+        if (done){ rest.splice(i,1); i--; go = true; }
+      }
+    }
+  }
+  const used = handIds.filter(id => usedSet.has(id));
+  if (!used.length) return null;
+  const sets = board.concat(newSets).map(normalizeSet);
+  return { sets: sets, used: used, score: used.reduce((a,id)=>a+tileValue(id),0) };
+}
+
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), boardEl = $('#board'), rackEl = $('#rack'),
+      dragLayer = $('#dragLayer'), oppRow = $('#oppRow');
+let SC = 1, OFFX = 0, OFFY = 0;
+let FRESH = new Set();
+const SELECT = new Set();
+const RACKGAP = new Set();
+
+function fit(){
+  const w = window.innerWidth, h = window.innerHeight;
+  const s = Math.min(w/1280, h/720);
+  SC = s; OFFX = (w - 1280*s)/2; OFFY = (h - 720*s)/2;
+  stage.style.transform = 'translate('+OFFX+'px,'+OFFY+'px) scale('+s+')';
+}
+window.addEventListener('resize', fit);
+window.addEventListener('orientationchange', () => setTimeout(fit, 250));
+
+const JOKER_SVG = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">'+
+  '<circle cx="16" cy="16" r="12.6"/>'+
+  '<circle cx="11.4" cy="12.6" r="1.7" fill="currentColor" stroke="none"/>'+
+  '<circle cx="20.6" cy="12.6" r="1.7" fill="currentColor" stroke="none"/>'+
+  '<path d="M9.8 19.2c1.9 2.9 4.2 4.3 6.2 4.3s4.3-1.4 6.2-4.3"/></svg>';
+
+function tileEl(id){
+  const T = TILES[id];
+  const d = document.createElement('div');
+  d.className = 'tile ' + (T.j ? 'joker' : 'c-' + COLS[T.c]);
+  d.dataset.id = id;
+  d.innerHTML = T.j ? JOKER_SVG
+    : '<span class="glyph">' + LETTERS[T.v-1] + '</span><span class="mk"></span>';
+  return d;
+}
+
+function renderBoard(){
+  let total = 0; for (const s of G.board) total += s.length;
+  boardEl.className = total > 46 ? 'd2' : (total > 30 ? 'd1' : '');
+  boardEl.innerHTML = '';
+  G.board.forEach((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'set'; el.dataset.set = i;
+    const a = analyzeSet(s);
+    let hasMine = false;
+    for (const id of s){
+      const t = tileEl(id);
+      if (FRESH.has(id)) t.classList.add('fresh');
+      if (TURN && TURN.baseHand.has(id)){ t.classList.add('mine'); hasMine = true; }
+      if (SELECT.has(id)) t.classList.add('sel');
+      if (id === LASTSEL) t.classList.add('pop');
+      el.appendChild(t);
+    }
+    if (!a.ok) el.classList.add('bad');
+    else if (G.settings.help && hasMine) el.classList.add('good');
+    if (!a.ok || (G.settings.help && hasMine)){
+      const b = document.createElement('div');
+      b.className = 'badge';
+      b.textContent = a.ok
+        ? (a.type === 'run' ? '연속 ' : '같은 글자 ') + a.points + '점'
+        : a.why;
+      el.appendChild(b);
+    }
+    boardEl.appendChild(el);
+  });
+  $('#boardEmpty').style.display = G.board.length ? 'none' : 'block';
+}
+
+function renderRack(){
+  const h = me().hand;
+  rackEl.classList.toggle('many', h.length > 17);
+  rackEl.innerHTML = '';
+  h.forEach((id, i) => {
+    const t = tileEl(id);
+    if (SELECT.has(id)) t.classList.add('sel');
+    if (id === LASTSEL) t.classList.add('pop');
+    if (i > 0 && RACKGAP.has(id)) t.classList.add('gapl');
+    rackEl.appendChild(t);
+  });
+}
+
+function renderTop(){
+  oppRow.innerHTML = '';
+  G.players.forEach((p, i) => {
+    const el = document.createElement('div');
+    el.className = 'opp' + (i === 0 ? ' me' : '') + (G.cur === i && G.running ? ' act' : '')
+                 + (p.thinking ? ' thinking' : '');
+    el.innerHTML = '<div class="av">' + p.avatar + '</div>' +
+                   '<div class="nm">' + p.name + '</div>' +
+                   '<div class="cnt">' + p.hand.length + '</div>' +
+                   '<div class="think">💭</div>';
+    oppRow.appendChild(el);
+  });
+  $('#poolCount').textContent = G.pool.length + (G.myDraws ? G.myDraws.length : 0);
+}
+
+function updateActions(){
+  if (!G.players.length) return;
+  const my = isMyTurn();
+  const staged = TURN ? countStaged() : 0;
+  $('#btnUndo').disabled = !my || !TURN || TURN.undo.length === 0;
+  $('#btnAuto').disabled = !my;
+  $('#btnSortRun').disabled = !my;
+  $('#btnSortGrp').disabled = !my;
+  $('#btnDraw').disabled = !my;
+  $('#btnEnd').disabled = !my || staged === 0;
+  $('#btnEnd').classList.toggle('pulse', my && staged > 0);
+  $('#btnDraw').innerHTML = (staged > 0)
+    ? '<span class="ic">↺</span>물리고 뽑기'
+    : '<span class="ic">＋</span>타일 뽑기';
+  const w = $('#meldWarn');
+  w.textContent = staged ? '이번 턴에 ' + staged + '장 내려놓음' : '한 장 이상 내려놓으면 턴 종료';
+  w.classList.toggle('ok', staged > 0);
+}
+function countStaged(){
+  if (!TURN) return 0;
+  let n = 0;
+  for (const s of G.board) for (const id of s) if (TURN.baseHand.has(id)) n++;
+  return n;
+}
+function render(){ renderBoard(); renderRack(); renderTop(); updateActions(); }
+
+let toastT = null;
+function toast(msg, err){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'on' + (err ? ' err' : '');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { t.className = ''; }, 2100);
+}
+function banner(msg){
+  const b = $('#banner');
+  b.textContent = msg; b.classList.remove('on');
+  void b.offsetWidth; b.classList.add('on');
+}
+
+let DRAG = null;
+
+function stagePt(e){ return { x:(e.clientX - OFFX)/SC, y:(e.clientY - OFFY)/SC }; }
+function clearPh(){ const p = document.querySelector('.ph'); if (p) p.remove();
+  document.querySelectorAll('.set.hot').forEach(e => e.classList.remove('hot'));
+  boardEl.classList.remove('drop-on'); rackEl.classList.remove('drop-on'); }
+
+function orderedSelection(){
+  const out = [];
+  document.querySelectorAll('#rack .tile, #board .tile').forEach(el => {
+    const id = +el.dataset.id; if (SELECT.has(id)) out.push(id);
+  });
+  return out;
+}
+function indexAt(container, x, y){
+  const kids = container.querySelectorAll('.tile');
+  for (let k=0; k<kids.length; k++){
+    const r = kids[k].getBoundingClientRect();
+    if (y < r.bottom - 2 && x < r.left + r.width/2) return k;
+    if (y < r.top - 2) return k;
+  }
+  return kids.length;
+}
+function locate(id){
+  const hand = me().hand;
+  const hi = hand.indexOf(id);
+  if (hi >= 0) return {type:'rack', idx:hi};
+  for (let i=0;i<G.board.length;i++){
+    const j = G.board[i].indexOf(id);
+    if (j >= 0) return {type:'set', set:i, idx:j};
+  }
+  return null;
+}
+
+let LPTIMER = null, LASTSEL = -1;
+
+function sliceOk(ids, mode){
+  const reals = [], n = ids.length;
+  for (const id of ids) if (!TILES[id].j) reals.push(id);
+  if (n - reals.length > 2) return false;
+  if (!reals.length) return true;
+  if (mode === 'group'){
+    if (n > 4) return false;
+    const v = TILES[reals[0]].v, seen = {};
+    for (const id of reals){
+      const T = TILES[id];
+      if (T.v !== v || seen[T.c]) return false;
+      seen[T.c] = 1;
+    }
+    return true;
+  }
+  if (n > MAXV) return false;
+  const c = TILES[reals[0]].c, vs = [];
+  for (const id of reals){ const T = TILES[id]; if (T.c !== c) return false; vs.push(T.v); }
+  vs.sort((a,b)=>a-b);
+  for (let i=1;i<vs.length;i++) if (vs[i] === vs[i-1]) return false;
+  const mn = vs[0], mx = vs[vs.length-1];
+  if (mx - mn + 1 > n) return false;
+  return Math.max(1, mx-n+1) <= Math.min(mn, MAXV-n+1);
+}
+function expandChain(list, idx, mode){
+  let l = idx, r = idx, grew = true;
+  while (grew){
+    grew = false;
+    if (r+1 < list.length && sliceOk(list.slice(l, r+2), mode)){ r++; grew = true; }
+    if (l-1 >= 0 && sliceOk(list.slice(l-1, r+1), mode)){ l--; grew = true; }
+  }
+  return list.slice(l, r+1);
+}
+function neighborChain(id){
+  const loc = locate(id);
+  if (!loc) return [id];
+  const list = loc.type === 'rack' ? me().hand : G.board[loc.set];
+  const a = expandChain(list, loc.idx, 'run');
+  const b = expandChain(list, loc.idx, 'group');
+  return a.length >= b.length ? a : b;
+}
+function longPress(id){
+  if (!DRAG || DRAG.started) return;
+  DRAG.lp = null; DRAG.longFired = true;
+  const chain = neighborChain(id);
+  DRAG.chain = chain;
+  SELECT.clear();
+  if (navigator.vibrate) { try { navigator.vibrate(14); } catch(e){} }
+  const pi = chain.indexOf(id), order = [chain[pi]];
+  for (let d=1; d<chain.length; d++){
+    if (pi+d < chain.length) order.push(chain[pi+d]);
+    if (pi-d >= 0) order.push(chain[pi-d]);
+  }
+  let i = 0;
+  const step = () => {
+    LASTSEL = order[i];
+    SELECT.add(order[i]);
+    i++;
+    renderRack(); renderBoard();
+    LASTSEL = -1;
+    Sfx.chain(i);
+    LPTIMER = (i < order.length) ? setTimeout(step, 62) : null;
+  };
+  step();
+}
+
+function onDown(e){
+  if (!isMyTurn() || DRAG) return;
+  const el = e.target.closest ? e.target.closest('.tile') : null;
+  if (!el || !el.dataset.id) return;
+  const id = +el.dataset.id;
+  const p = stagePt(e);
+  DRAG = { id:id, ids:null, sx:p.x, sy:p.y, moved:false, started:false, t0:Date.now(),
+           origin:null, ghosts:[], lp:null, longFired:false };
+  DRAG.lp = setTimeout(() => longPress(id), 400);
+  e.preventDefault();
+}
+
+function beginDrag(){
+  const d = DRAG;
+  clearTimeout(d.lp); d.lp = null;
+  if (LPTIMER){ clearTimeout(LPTIMER); LPTIMER = null; if (d.chain) d.chain.forEach(x => SELECT.add(x)); }
+  d.ids = SELECT.has(d.id) ? orderedSelection() : [d.id];
+  if (!d.ids.length){ DRAG = null; return; }
+  pushUndo();
+  RACKGAP.clear();
+  d.origin = d.ids.map(id => locate(id));
+  for (const id of d.ids){
+    const h = me().hand, hi = h.indexOf(id);
+    if (hi >= 0){ h.splice(hi,1); continue; }
+    for (const s of G.board){ const j = s.indexOf(id); if (j >= 0){ s.splice(j,1); break; } }
+  }
+  SELECT.clear();
+  d.started = true;
+  render();
+  d.ids.forEach((id, k) => {
+    const g = tileEl(id);
+    g.style.setProperty('--tw','56px'); g.style.setProperty('--th','76px');
+    g.style.zIndex = 10 + k;
+    dragLayer.appendChild(g);
+    d.ghosts.push(g);
+  });
+  Sfx.pick();
+}
+
+function moveGhosts(p){
+  DRAG.ghosts.forEach((g, k) => {
+    g.style.left = (p.x - 28 + k*20) + 'px';
+    g.style.top  = (p.y - 46) + 'px';
+    g.style.transform = 'rotate(' + (-2 + k*0.6) + 'deg)';
+  });
+}
+
+function onMove(e){
+  if (!DRAG) return;
+  const p = stagePt(e);
+  if (!DRAG.started){
+    if (Math.abs(p.x-DRAG.sx) < 6 && Math.abs(p.y-DRAG.sy) < 6) return;
+    beginDrag();
+    if (!DRAG) return;
+  }
+  DRAG.moved = true;
+  moveGhosts(p);
+  e.preventDefault();
+  const br = boardEl.getBoundingClientRect();
+  if (e.clientX > br.left && e.clientX < br.right){
+    if (e.clientY < br.top + 36*SC) boardEl.scrollTop -= 14;
+    else if (e.clientY > br.bottom - 36*SC) boardEl.scrollTop += 14;
+  }
+  clearPh();
+  const hit = hitTest(e);
+  if (!hit) return;
+  if (hit.type === 'set'){
+    hit.el.classList.add('hot');
+    showPh(hit.el, indexAt(hit.el, e.clientX, e.clientY));
+  } else if (hit.type === 'rack'){
+    rackEl.classList.add('drop-on');
+    showPh(rackEl, indexAt(rackEl, e.clientX, e.clientY));
+  } else if (hit.type === 'board'){
+    boardEl.classList.add('drop-on');
+  }
+}
+function showPh(container, i){
+  const ph = document.createElement('div'); ph.className = 'ph';
+  const kids = container.querySelectorAll('.tile');
+  if (i >= kids.length) container.appendChild(ph);
+  else container.insertBefore(ph, kids[i]);
+}
+function hitTest(e){
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  if (!el || !el.closest) return null;
+  const s = el.closest('.set');
+  if (s) return {type:'set', idx:+s.dataset.set, el:s};
+  if (el.closest('#rack')) return {type:'rack'};
+  if (el.closest('#tableArea')) return {type:'board'};
+  return null;
+}
+
+function onUp(e){
+  if (!DRAG) return;
+  const d = DRAG;
+  clearTimeout(d.lp); d.lp = null;
+  if (!d.started){
+    if (!d.longFired && Date.now() - d.t0 < 400){
+      if (SELECT.has(d.id)) SELECT.delete(d.id); else SELECT.add(d.id);
+      renderRack(); renderBoard();
+      Sfx.pick();
+    }
+    DRAG = null; return;
+  }
+  const hit = hitTest(e);
+  clearPh();
+  let idx = 0;
+  if (hit && (hit.type === 'set')) idx = indexAt(hit.el, e.clientX, e.clientY);
+  if (hit && (hit.type === 'rack')) idx = indexAt(rackEl, e.clientX, e.clientY);
+  d.ghosts.forEach(g => g.remove());
+  DRAG = null;
+
+  let ok = true;
+  if (!hit) ok = false;
+  else if (hit.type === 'rack'){
+    for (const id of d.ids) if (!TURN.baseHand.has(id)) { ok = false; break; }
+    if (!ok) toast('판에 놓인 타일은 손으로 가져올 수 없어요', true);
+    else me().hand.splice.apply(me().hand, [idx, 0].concat(d.ids));
+  }
+  else if (hit.type === 'set'){
+    const s = G.board[hit.idx];
+    if (!s) ok = false;
+    else s.splice.apply(s, [idx, 0].concat(d.ids));
+  }
+  else if (hit.type === 'board'){
+    G.board.push(d.ids.slice());
+  }
+  if (!ok){
+    restoreOrigin(d);
+    Sfx.bad();
+  } else {
+    Sfx.drop();
+    if (hit.type !== 'rack'){
+      const s = hit.type === 'set' ? G.board[hit.idx] : G.board[G.board.length-1];
+      const n = normalizeSet(s);
+      s.length = 0; for (const id of n) s.push(id);
+    }
+  }
+  cleanBoard();
+  FRESH = new Set();
+  render();
+}
+function restoreOrigin(d){
+  for (let k=0; k<d.ids.length; k++){
+    const id = d.ids[k], o = d.origin[k];
+    if (!o){ me().hand.push(id); continue; }
+    if (o.type === 'rack') me().hand.splice(Math.min(o.idx, me().hand.length), 0, id);
+    else {
+      const s = G.board[o.set];
+      if (s) s.splice(Math.min(o.idx, s.length), 0, id);
+      else me().hand.push(id);
+    }
+  }
+  if (TURN && TURN.undo.length) TURN.undo.pop();
+}
+function cleanBoard(){
+  for (let i=G.board.length-1; i>=0; i--) if (!G.board[i].length) G.board.splice(i,1);
+}
+
+stage.addEventListener('pointerdown', onDown);
+window.addEventListener('pointermove', onMove, {passive:false});
+window.addEventListener('pointerup', onUp);
+window.addEventListener('pointercancel', () => {
+  if (DRAG){
+    clearTimeout(DRAG.lp);
+    if (DRAG.started){ DRAG.ghosts.forEach(g=>g.remove()); restoreOrigin(DRAG); clearPh(); cleanBoard(); render(); }
+  }
+  DRAG = null;
+});
+
+function snap(){ return { board: G.board.map(s => s.slice()), hand: me().hand.slice() }; }
+function applySnap(s){ G.board = s.board.map(x => x.slice()); me().hand = s.hand.slice(); }
+function pushUndo(){
+  if (!TURN) return;
+  TURN.undo.push(snap());
+  if (TURN.undo.length > 80) TURN.undo.shift();
+}
+function undo(){
+  if (!TURN || !TURN.undo.length) return;
+  applySnap(TURN.undo.pop());
+  SELECT.clear(); FRESH = new Set();
+  render(); Sfx.pick();
+}
+function restoreBase(){
+  if (!TURN) return;
+  applySnap(TURN.base);
+  SELECT.clear();
+}
+
+function startHumanTurn(){
+  TURN = {
+    base: snap(),
+    baseBoard: G.board.map(s => s.slice()),
+    baseHand: new Set(me().hand),
+    undo: []
+  };
+  FRESH = new Set();
+  SELECT.clear();
+  render();
+  banner('내 차례');
+  Sfx.turn();
+}
+
+function validateTurn(){
+  cleanBoard();
+  for (const id of me().hand)
+    if (!TURN.baseHand.has(id)) return {ok:false, msg:'판에 놓인 타일은 가져올 수 없어요'};
+  for (const s of G.board){
+    const a = analyzeSet(s);
+    if (!a.ok) return {ok:false, msg:'아직 완성되지 않은 조합이 있어요'};
+  }
+  if (countStaged() === 0) return {ok:false, msg:'최소 한 장은 내려놓아야 해요'};
+  return {ok:true};
+}
+
+function normalizeBoard(){
+  for (let i=0;i<G.board.length;i++){
+    const n = normalizeSet(G.board[i]);
+    G.board[i] = n;
+  }
+}
+
+function endTurn(){
+  if (!isMyTurn()) return;
+  const r = validateTurn();
+  if (!r.ok){
+    toast(r.msg, true); Sfx.bad();
+    $('#rackPanel').classList.remove('shake'); void $('#rackPanel').offsetWidth;
+    $('#rackPanel').classList.add('shake');
+    updateActions();
+    return;
+  }
+  me().melded = true;
+  normalizeBoard();
+  G.passes = 0;
+  Sfx.good();
+  FRESH = new Set(); SELECT.clear();
+  render();
+  if (me().hand.length === 0){ finishGame(0); return; }
+  TURN = null;
+  nextTurn();
+}
+
+function drawAndPass(){
+  if (!isMyTurn()) return;
+  restoreBase();
+  if (G.myDraws && G.myDraws.length){
+    const id = G.myDraws.shift();
+    me().hand.push(id);
+    RACKGAP.clear();
+    toast('타일을 한 장 뽑았어요');
+    G.passes++;
+  } else if (G.pool.length){
+    const id = G.pool.pop();
+    me().hand.push(id);
+    toast('타일을 한 장 뽑았어요');
+    G.passes++;
+  } else {
+    toast('뽑을 타일이 없어 턴을 넘겨요');
+    G.passes++;
+  }
+  Sfx.deal();
+  TURN = null;
+  render();
+  nextTurn();
+}
+
+function nextTurn(){
+  if (G.over) return;
+  if (G.passes >= G.players.length && G.pool.length === 0){ finishGame(-1); return; }
+  G.cur = (G.cur + 1) % G.players.length;
+  renderTop();
+  if (G.players[G.cur].ai) setTimeout(aiTurn, 320);
+  else startHumanTurn();
+}
+
+function aiFindMove(p){
+  const diff = G.settings.diff;
+  while (p.script && p.script.length){
+    const set = p.script.shift();
+    let ok = true;
+    for (const id of set) if (p.hand.indexOf(id) < 0) { ok = false; break; }
+    if (ok) return { sets: G.board.map(s=>s.slice()).concat([set.slice()]), used: set.slice() };
+  }
+  let full = false;
+  if (diff === 'hard') full = true;
+  else if (diff === 'normal') full = Math.random() < 0.6;
+  else full = Math.random() < 0.25;
+  if (full){
+    const r = solveBoard(G.board, p.hand, {});
+    if (r && r.used.length) return { sets: r.sets, used: r.used };
+  }
+  const s = simpleMove(G.board, p.hand, true);
+  if (s) return { sets: s.sets, used: s.used };
+  if (!full && diff !== 'easy'){
+    const r = solveBoard(G.board, p.hand, {});
+    if (r && r.used.length) return { sets: r.sets, used: r.used };
+  }
+  return null;
+}
+
+async function aiTurn(){
+  if (G.over) return;
+  BUSY = true;
+  const p = G.players[G.cur];
+  p.thinking = true; renderTop(); updateActions();
+  const base = {fast:260, normal:620, slow:1100}[G.settings.speed] || 620;
+  await wait(base + Math.random()*base*0.7);
+
+  let mv = null;
+  try { mv = aiFindMove(p); } catch(e){ mv = null; }
+
+  if (mv && mv.used.length){
+    G.board = mv.sets.map(s => normalizeSet(s));
+    const useSet = new Set(mv.used);
+    p.hand = p.hand.filter(id => !useSet.has(id));
+    p.melded = true;
+    G.passes = 0;
+    FRESH = new Set(mv.used);
+    p.thinking = false;
+    render();
+    Sfx.deal();
+    toast(p.name + '님이 ' + mv.used.length + '장을 내려놓았어요');
+    await wait(600);
+    if (p.hand.length === 0){ BUSY = false; finishGame(G.cur); return; }
+  } else {
+    if (G.pool.length){
+      p.hand.push(G.pool.pop());
+      toast(p.name + '님이 타일을 뽑았어요');
+    } else {
+      toast(p.name + '님이 턴을 넘겼어요');
+    }
+    G.passes++;
+    p.thinking = false;
+    Sfx.deal();
+    render();
+    await wait(380);
+  }
+  BUSY = false;
+  nextTurn();
+}
+
+function smartSort(mode){
+  const hand = me().hand.slice();
+  const joks = hand.filter(id => TILES[id].j);
+  const pool = hand.filter(id => !TILES[id].j);
+  const blocks = [];
+
+  if (mode === 'group'){
+    for (let v=1; v<=MAXV; v++){
+      const byC = [[],[],[],[]];
+      for (const id of pool) if (TILES[id].v === v) byC[TILES[id].c].push(id);
+      for (let round=0; round<2; round++){
+        const pick = [];
+        for (let c=0;c<4;c++) if (byC[c].length > round) pick.push(byC[c][round]);
+        if (pick.length >= 3) blocks.push(pick);
+      }
+    }
+  } else {
+    for (let c=0;c<4;c++){
+      const vs = pool.filter(id => TILES[id].c === c).sort((a,b) => TILES[a].v - TILES[b].v);
+      let i = 0;
+      while (i < vs.length){
+        let j = i + 1;
+        while (j < vs.length && TILES[vs[j]].v === TILES[vs[j-1]].v + 1) j++;
+        if (j - i >= 3) blocks.push(vs.slice(i, j));
+        i = j;
+      }
+    }
+  }
+
+  const used = new Set();
+  blocks.forEach(b => b.forEach(id => used.add(id)));
+  const rest = pool.filter(id => !used.has(id));
+  rest.sort((a,b) => {
+    const A = TILES[a], B = TILES[b];
+    return mode === 'run' ? ((A.c - B.c) || (A.v - B.v)) : ((A.v - B.v) || (A.c - B.c));
+  });
+
+  const out = [];
+  RACKGAP.clear();
+  for (const b of blocks){
+    if (out.length) RACKGAP.add(b[0]);
+    for (const id of b) out.push(id);
+  }
+  const clus = [];
+  for (const id of rest){
+    const key = mode === 'run' ? TILES[id].c : TILES[id].v;
+    const last = clus[clus.length-1];
+    if (last && last.key === key) last.ids.push(id);
+    else clus.push({key:key, ids:[id]});
+  }
+  for (let i=0;i<clus.length;i++){
+    const prevLen = i > 0 ? clus[i-1].ids.length : (blocks.length ? 9 : 0);
+    if (out.length && (clus[i].ids.length >= 2 || prevLen >= 2)) RACKGAP.add(clus[i].ids[0]);
+    for (const id of clus[i].ids) out.push(id);
+  }
+  if (joks.length && out.length) RACKGAP.add(joks[0]);
+  for (const id of joks) out.push(id);
+  me().hand = out;
+  return blocks.length;
+}
+
+function sortRack(mode){
+  if (!isMyTurn()) return;
+  const n = smartSort(mode);
+  renderRack();
+  toast(mode === 'run'
+    ? (n ? '가나다 덩어리 ' + n + '개를 앞으로 모았어요' : '색깔 · 글자 순으로 정리했어요')
+    : (n ? '가가가 덩어리 ' + n + '개를 앞으로 모았어요' : '글자 · 색깔 순으로 정리했어요'));
+  Sfx.pick();
+}
+
+function autoPlace(){
+  if (!isMyTurn()) return;
+  pushUndo();
+  restoreBase();
+  const p = me();
+  let mv = null;
+  const r = solveBoard(G.board, p.hand, {});
+  if (r && r.used.length) mv = { sets: r.sets, used: r.used };
+  if (!mv){ const s = simpleMove(G.board, p.hand, true); if (s) mv = { sets: s.sets, used: s.used }; }
+  if (!mv){
+    if (TURN.undo.length) applySnap(TURN.undo.pop());
+    toast('지금은 낼 수 있는 조합이 없어요', true);
+    Sfx.bad(); render(); return;
+  }
+  G.board = mv.sets.map(s => normalizeSet(s));
+  const useSet = new Set(mv.used);
+  p.hand = p.hand.filter(id => !useSet.has(id));
+  FRESH = new Set();
+  render();
+  Sfx.good();
+  toast(mv.used.length + '장을 배치했어요 · 마음에 안 들면 되돌리기');
+}
+
+function luckyPlan(deck, n){
+  const rnd = m => Math.floor(Math.random()*m);
+  const take = (c,v) => {
+    if (v < 1 || v > MAXV) return -1;
+    for (let i=0;i<deck.length;i++){
+      const T = TILES[deck[i]];
+      if (!T.j && T.c === c && T.v === v) return deck.splice(i,1)[0];
+    }
+    return -1;
+  };
+  const put = (arr,id) => { if (id >= 0){ arr.push(id); return true; } return false; };
+  const cs = shuffle([0,1,2,3]);
+  const hand = [], draws = [], scripts = [];
+
+  const s1 = 1 + rnd(9);
+  const s2 = 1 + rnd(11);
+  const v3 = 1 + rnd(MAXV);
+  let v4 = 0;
+  const cand = shuffle([4,5,6,7,8,9,10]);
+  for (const c of cand){
+    if (c === v3) continue;
+    if (c === s1-1 || c === s1+5 || c === s2-1 || c === s2+3) continue;
+    v4 = c; break;
+  }
+  if (!v4) v4 = cand[0];
+
+  for (let k=0;k<5;k++) put(hand, take(cs[0], s1+k));
+  for (let k=0;k<3;k++) put(hand, take(cs[1], s2+k));
+  for (let k=0;k<4;k++) put(hand, take(cs[k], v3));
+  put(hand, take(cs[0], v4));
+  put(hand, take(cs[1], v4));
+
+  const setA = [], setB = [];
+  for (let k=1;k<=3;k++) put(setA, take(cs[0], v4+k));
+  for (let k=3;k>=1;k--) put(setB, take(cs[1], v4-k));
+  if (setA.length === 3) scripts.push(setA); else setA.forEach(id => deck.push(id));
+  if (setB.length === 3) scripts.push(setB); else setB.forEach(id => deck.push(id));
+
+  put(draws, take(cs[2], v4));
+  put(draws, take(cs[3], v4));
+  put(draws, take(cs[0], s1-1));
+  put(draws, take(cs[0], s1+5));
+  put(draws, take(cs[1], s2+3));
+
+  while (hand.length > HAND0) deck.push(hand.pop());
+  while (hand.length < HAND0 && deck.length) hand.push(deck.pop());
+
+  const hands = [hand];
+  const plans = [null];
+  for (let i=1;i<n;i++){ hands.push([]); plans.push([]); }
+  scripts.forEach((set, k) => {
+    const who = 1 + (k % Math.max(1, n-1));
+    const p = Math.min(who, n-1);
+    set.forEach(id => hands[p].push(id));
+    plans[p].push(set.slice());
+  });
+  for (let i=1;i<n;i++) while (hands[i].length < HAND0 && deck.length) hands[i].push(deck.pop());
+  return {hands:hands, draws:draws, plans:plans};
+}
+
+async function newGame(){
+  const n = G.settings.players;
+  const deck = shuffle(buildDeck());
+  let plan;
+  if (G.settings.lucky) plan = luckyPlan(deck, n);
+  else {
+    const hands = [], plans = [];
+    for (let i=0;i<n;i++){ hands.push([]); plans.push(null); }
+    for (let k=0;k<HAND0;k++) for (let i=0;i<n;i++) hands[i].push(deck.pop());
+    plan = {hands:hands, draws:[], plans:plans};
+  }
+
+  G.players = [];
+  G.players.push({ name:'재하', ai:false, hand:[], melded:true, avatar:AVATARS[0], score:0, thinking:false });
+  for (let i=1;i<n;i++)
+    G.players.push({ name:AINAMES[i-1], ai:true, hand:[], melded:true, avatar:AVATARS[i], score:0,
+                     thinking:false, script:(plan.plans[i] || []) });
+  G.board = []; G.pool = deck; G.myDraws = plan.draws; G.cur = 0;
+  G.over = false; G.passes = 0; G.running = true;
+  TURN = null; FRESH = new Set(); SELECT.clear(); BUSY = true;
+  closeModals();
+  render();
+  for (let k=0;k<HAND0;k++){
+    for (let i=0;i<n;i++) if (plan.hands[i][k] != null) G.players[i].hand.push(plan.hands[i][k]);
+    Sfx.deal();
+    render();
+    await wait(78);
+  }
+  smartSort('run');
+  renderRack();
+  BUSY = false;
+  G.cur = G.settings.lucky ? 0 : Math.floor(Math.random() * n);
+  renderTop();
+  await wait(200);
+  if (G.players[G.cur].ai){ toast(G.players[G.cur].name + '님부터 시작합니다'); aiTurn(); }
+  else startHumanTurn();
+}
+
+function finishGame(winIdx){
+  G.over = true; G.running = false; BUSY = false; TURN = null;
+  G.players.forEach(p => { p.left = handSum(p.hand); });
+  if (winIdx < 0){
+    let mn = Infinity;
+    G.players.forEach((p,i) => { if (p.left < mn){ mn = p.left; winIdx = i; } });
+  }
+  let total = 0;
+  G.players.forEach((p,i) => { if (i !== winIdx){ p.score = -p.left; total += p.left; } });
+  G.players[winIdx].score = total;
+  G.stats.games++; if (winIdx === 0) G.stats.wins++;
+  savePrefs();
+  render();
+
+  const win = winIdx === 0;
+  $('#resTitle').textContent = win ? '승리!' : G.players[winIdx].name + '님 승리';
+  $('#resSub').textContent = win ? '모든 타일을 내려놓았습니다.'
+                                 : '남은 타일이 적을수록 잃는 점수가 적습니다.';
+  const rows = G.players.map((p,i) => ({p:p, i:i}));
+  rows.sort((a,b) => b.p.score - a.p.score);
+  const body = $('#resBody'); body.innerHTML = '';
+  rows.forEach((r, k) => {
+    const tr = document.createElement('tr');
+    if (r.i === winIdx) tr.className = 'win';
+    tr.innerHTML = '<td>' + (k+1) + '위</td>' +
+      '<td>' + r.p.avatar + ' ' + r.p.name + '</td>' +
+      '<td class="n">' + r.p.hand.length + '장 (' + r.p.left + ')</td>' +
+      '<td class="n ' + (r.p.score >= 0 ? 'plus' : 'minus') + '">' +
+        (r.p.score > 0 ? '+' : '') + r.p.score + '</td>';
+    body.appendChild(tr);
+  });
+  setTimeout(() => {
+    $('#modalResult').classList.add('on');
+    if (win) Sfx.win(); else Sfx.lose();
+  }, 700);
+}
+
+function closeModals(){ document.querySelectorAll('.modal').forEach(m => m.classList.remove('on')); }
+function openModal(id){ $(id).classList.add('on'); }
+
+function seg(sel, val, cb){
+  const box = $(sel);
+  box.querySelectorAll('button').forEach(b => {
+    b.classList.toggle('on', b.dataset.v === String(val));
+    b.onclick = () => {
+      box.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      cb(b.dataset.v);
+      Sfx.pick();
+    };
+  });
+}
+
+function previewTiles(box, list){
+  const el = $(box); el.innerHTML = '';
+  list.forEach(t => {
+    let id = -1;
+    for (let i=0;i<TILES.length;i++){
+      const T = TILES[i];
+      if (t.j && T.j){ id = i; break; }
+      if (!t.j && !T.j && T.c === t.c && T.v === t.v){ id = i; break; }
+    }
+    if (id >= 0) el.appendChild(tileEl(id));
+  });
+}
+
+function bindUI(){
+  $('#btnStart').onclick = () => { Sfx.resume(); newGame(); };
+  $('#btnAgain').onclick = () => { closeModals(); newGame(); };
+  $('#btnNewGame').onclick = () => { closeModals(); openModal('#modalStart'); refreshStat(); };
+  $('#btnRules').onclick = () => openModal('#modalRules');
+  $('#btnRules2').onclick = () => openModal('#modalRules');
+  $('#btnSet').onclick = () => openModal('#modalSet');
+  document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('.modal').classList.remove('on'));
+  document.querySelectorAll('.modal').forEach(m => m.addEventListener('pointerdown', e => {
+    if (e.target === m && m.id !== 'modalStart' && m.id !== 'modalResult') m.classList.remove('on');
+  }));
+
+  $('#btnSortRun').onclick = () => sortRack('run');
+  $('#btnSortGrp').onclick = () => sortRack('group');
+  $('#btnUndo').onclick = undo;
+  $('#btnAuto').onclick = autoPlace;
+  $('#btnDraw').onclick = drawAndPass;
+  $('#btnEnd').onclick  = endTurn;
+
+  seg('#segPlayers', G.settings.players, v => { G.settings.players = +v; savePrefs(); });
+  seg('#segDiff', G.settings.diff, v => { G.settings.diff = v; savePrefs(); });
+  seg('#segSound', G.settings.sound ? 1 : 0, v => { G.settings.sound = v === '1'; savePrefs(); });
+  seg('#segSound2', G.settings.sound ? 1 : 0, v => { G.settings.sound = v === '1'; savePrefs(); });
+  seg('#segHelp', G.settings.help ? 1 : 0, v => { G.settings.help = v === '1'; savePrefs(); renderBoard(); });
+  seg('#segSpeed', G.settings.speed, v => { G.settings.speed = v; savePrefs(); });
+  seg('#segLucky', G.settings.lucky ? 1 : 0, v => { G.settings.lucky = v === '1'; savePrefs(); });
+}
+
+function refreshStat(){
+  const s = G.stats;
+  $('#statLine').textContent = s.games
+    ? ('전적  ' + s.games + '판 · ' + s.wins + '승 (' + Math.round(s.wins/s.games*100) + '%)')
+    : '가=1  나=2  다=3 …  파=13';
+}
+
+(function boot(){
+  loadPrefs();
+  buildDeck();
+  fit();
+  bindUI();
+  refreshStat();
+  previewTiles('#startTiles', [{c:0,v:5},{c:0,v:6},{c:0,v:7},{c:1,v:9},{j:true}]);
+  previewTiles('#rulePrev', [{c:0,v:1},{c:1,v:2},{c:2,v:3},{c:3,v:4},{c:0,v:5},{c:1,v:6},{c:2,v:7},
+                             {c:3,v:8},{c:0,v:9},{c:1,v:10},{c:2,v:11},{c:3,v:12},{c:0,v:13},{j:true}]);
+  document.addEventListener('pointerdown', () => Sfx.resume(), {once:true});
+})();
+</script>
+</body>
+</html>
+
