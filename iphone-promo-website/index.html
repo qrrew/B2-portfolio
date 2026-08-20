@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iPhone 17 Pro</title>
+<style>
+:root{
+  --ink:#1d1d1f;
+  --gray:#6e6e73;
+  --hair:#d2d2d7;
+  --mist:#f5f5f7;
+  --blue:#0071e3;
+  --blue2:#2997ff;
+  --ti:linear-gradient(122deg,#c9c7c2,#76746f 32%,#a7a5a0 56%,#5e5c58 78%,#d3d1cc);
+  --e:cubic-bezier(.28,.11,.32,1);
+  --nav:50px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; background:#fff}
+body{
+  color:var(--ink); background:#fff;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Apple SD Gothic Neo","Pretendard","Segoe UI","Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden; letter-spacing:-.018em; line-height:1.45;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue); outline-offset:3px; border-radius:6px}
+
+.pad{width:min(1120px,88vw); margin-inline:auto}
+.dark{background:#000; color:#f5f5f7}
+.mist{background:var(--mist)}
+h2.hd{font-size:clamp(32px,5.4vw,64px); font-weight:600; line-height:1.06; letter-spacing:-.034em}
+.p{font-size:clamp(15.5px,1.6vw,20px); line-height:1.55; color:var(--gray); max-width:26em; margin-top:16px}
+.dark .p{color:#a1a1a6}
+.lk{display:inline-flex; align-items:center; gap:3px; margin-top:20px; color:var(--blue);
+  font-size:clamp(15px,1.55vw,19px)}
+.dark .lk{color:var(--blue2)}
+.lk::after{content:"\203A"; font-size:1.2em; line-height:1; transform:translateY(-2px)}
+.lk:hover{text-decoration:underline}
+.buy{display:inline-block; padding:11px 22px; border-radius:980px; background:var(--blue); color:#fff;
+  font-size:15px; transition:background .2s, transform .2s var(--e)}
+.buy:hover{background:#0077ed; transform:translateY(-1px)}
+sup{font-size:.52em; vertical-align:super}
+
+.gn{position:fixed; inset:0 0 auto 0; height:var(--nav); z-index:90;
+  background:rgba(22,22,24,.86); backdrop-filter:saturate(180%) blur(20px);
+  display:flex; align-items:center; justify-content:space-between;
+  padding-inline:clamp(16px,5vw,44px); color:#a1a1a6; font-size:12.5px}
+.gn b{font-size:19px; font-weight:600; letter-spacing:-.02em; color:#f5f5f7}
+.gn nav{display:flex; gap:clamp(14px,2.4vw,28px)}
+.gn nav a:hover{color:#f5f5f7}
+.gn .buy{padding:5px 15px; font-size:12.5px}
+@media(max-width:760px){.gn nav{display:none}}
+
+.ip{width:var(--w,250px); aspect-ratio:9/19.5; position:relative; padding:3px;
+  border-radius:calc(var(--w,250px)*.155); background:var(--ti);
+  box-shadow:0 0 0 1px rgba(255,255,255,.24) inset, 0 26px 62px -22px rgba(0,0,0,.55);
+  transition:background .8s var(--e)}
+.ip.on-dark{box-shadow:0 0 0 1px rgba(255,255,255,.24) inset, 0 30px 70px -20px rgba(0,0,0,.9)}
+.gl{position:absolute; inset:3px; border-radius:calc(var(--w,250px)*.145); overflow:hidden; background:#000}
+.pw{position:absolute; inset:0;
+  background:
+    radial-gradient(56% 32% at 26% 20%, rgba(255,150,90,.92), transparent 62%),
+    radial-gradient(50% 38% at 78% 34%, rgba(255,92,132,.8), transparent 62%),
+    radial-gradient(72% 44% at 46% 90%, rgba(104,72,224,.8), transparent 66%),
+    linear-gradient(166deg,#190f0a,#07050d 58%,#12081c)}
+.di{position:absolute; top:2.4%; left:50%; transform:translateX(-50%); width:30%; height:3.4%;
+  border-radius:99px; background:#000; box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.lo{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+  justify-content:space-between; padding:16% 0 7%; color:#fff}
+.lo .tm{font-size:calc(var(--w,250px)*.2); font-weight:250; letter-spacing:-.055em; line-height:.95}
+.lo .dt{font-size:calc(var(--w,250px)*.044); font-weight:500; opacity:.92; margin-top:1px}
+.lo .hb{width:32%; height:calc(var(--w,250px)*.017); border-radius:99px; background:rgba(255,255,255,.86)}
+.ip.rear .gl{background:var(--ti); transition:background .8s var(--e)}
+.pl{position:absolute; top:3.6%; left:5.6%; width:43%; aspect-ratio:1; border-radius:27%;
+  background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.02) 42%,rgba(0,0,0,.2));
+  box-shadow:0 0 0 1px rgba(255,255,255,.22) inset, 0 5px 16px rgba(0,0,0,.4)}
+.pl u{position:absolute; display:block; width:40%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#5b606c,#08090e 56%);
+  box-shadow:0 0 0 2px rgba(255,255,255,.16), 0 0 0 3px rgba(0,0,0,.5), 0 3px 9px rgba(0,0,0,.55)}
+.pl u::after{content:""; position:absolute; inset:25%; border-radius:50%;
+  background:radial-gradient(circle at 32% 26%, rgba(158,208,255,.92), rgba(20,30,66,.95) 52%, #000 80%)}
+.pl u:nth-child(1){left:6%; top:6%}
+.pl u:nth-child(2){right:6%; top:6%}
+.pl u:nth-child(3){left:6%; bottom:6%}
+.pl s{position:absolute; right:15%; bottom:15%; display:block; width:15%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#fffaf0,#dcc79a)}
+.pl em{position:absolute; right:15.5%; bottom:37%; display:block; width:10%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 40% 34%,#2d3342,#0a0c11)}
+.mg{position:absolute; top:44%; left:50%; transform:translate(-50%,-50%); width:15%; aspect-ratio:1;
+  border-radius:50%; border:calc(var(--w,250px)*.011) solid rgba(255,255,255,.3)}
+.ap{position:absolute; bottom:6%; left:0; right:0; text-align:center; font-weight:500;
+  font-size:calc(var(--w,250px)*.044); letter-spacing:.05em; color:rgba(255,255,255,.4)}
+
+.hero{position:relative; min-height:100svh; background:#000; color:#f5f5f7; overflow:hidden;
+  display:grid; place-items:center; align-content:center; text-align:center;
+  padding:calc(var(--nav) + 54px) 0 54px}
+.hero .rim{position:absolute; left:50%; top:58%; width:min(118vw,900px); aspect-ratio:1;
+  transform:translate(-50%,-50%); z-index:0; pointer-events:none; filter:blur(46px);
+  background:radial-gradient(circle, rgba(255,138,64,.20), rgba(124,70,224,.13) 44%, transparent 66%)}
+.hero > *{position:relative; z-index:1}
+.hero .kk{font-size:clamp(15px,1.7vw,21px); color:#a1a1a6; opacity:0; animation:up 1s var(--e) .14s forwards}
+.hero h1{font-size:clamp(52px,13vw,172px); font-weight:600; line-height:.98; letter-spacing:-.05em; margin-top:4px;
+  opacity:0; animation:up 1.05s var(--e) .28s forwards;
+  background:linear-gradient(96deg,#d3d7de,#f7f8fa 26%,#9ba1ab 52%,#eef0f3 74%,#aab0b8);
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero .tg{font-size:clamp(19px,2.6vw,32px); font-weight:600; letter-spacing:-.025em; margin-top:8px;
+  opacity:0; animation:up 1s var(--e) .42s forwards}
+.hero .ls{display:flex; gap:26px; justify-content:center; opacity:0; animation:up 1s var(--e) .56s forwards}
+.hero .ls .lk{margin-top:14px}
+@keyframes up{from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:none}}
+.hero .st{margin-top:30px; opacity:0; animation:up 1.3s var(--e) .5s forwards; will-change:transform}
+.hero .ip{--w:min(clamp(186px,23vw,266px), 40svh)}
+
+.zig{padding:clamp(88px,14vh,168px) 0; overflow:hidden}
+.zg{display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,6vw,84px); align-items:center}
+.zg .cl{opacity:0; transition:opacity 1s var(--e), transform 1s var(--e)}
+.zg .cl.a{transform:translateX(-44px)}
+.zg .cl.b{transform:translateX(44px)}
+.zg.go .cl.a,.zg.go .cl.b{opacity:1; transform:none}
+.zg .vz{display:grid; place-items:center}
+@media(max-width:860px){
+  .zg{grid-template-columns:1fr; gap:44px}
+  .zg .cl.a,.zg .cl.b{transform:translateY(30px)}
+  .zg .tx{text-align:center}
+  .zg .tx .p{margin-inline:auto}
+  .zig .order-v{order:1}
+}
+.zig .ip{--w:min(clamp(180px,21vw,244px), 46svh)}
+
+.close{position:relative; width:min(420px,100%); aspect-ratio:1; border-radius:30px; overflow:hidden;
+  background:var(--ti); box-shadow:0 24px 60px -24px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.14) inset}
+.close .stack{position:absolute; inset:0;
+  filter:blur(calc((1 - var(--f,0)) * 13px)) saturate(calc(.6 + var(--f,0) * .4));
+  transform:scale(calc(1.14 - var(--f,0) * .14))}
+.close .plate{position:absolute; left:9%; top:9%; width:66%; aspect-ratio:1; border-radius:26%;
+  background:linear-gradient(150deg,rgba(255,255,255,.24),rgba(255,255,255,.02) 42%,rgba(0,0,0,.24));
+  box-shadow:0 0 0 1px rgba(255,255,255,.26) inset, 0 10px 26px rgba(0,0,0,.4)}
+.close .plate i{position:absolute; display:block; width:39%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#616776,#07080d 56%);
+  box-shadow:0 0 0 3px rgba(255,255,255,.17), 0 0 0 5px rgba(0,0,0,.5), 0 6px 16px rgba(0,0,0,.6)}
+.close .plate i::after{content:""; position:absolute; inset:24%; border-radius:50%;
+  background:radial-gradient(circle at 32% 26%, rgba(168,214,255,.95), rgba(18,30,72,.96) 50%, #000 80%);
+  box-shadow:0 0 22px rgba(120,180,255,.4)}
+.close .plate i:nth-child(1){left:6%; top:6%}
+.close .plate i:nth-child(2){right:6%; top:6%}
+.close .plate i:nth-child(3){left:6%; bottom:6%}
+.close .plate b{position:absolute; right:14%; bottom:14%; display:block; width:15%; aspect-ratio:1;
+  border-radius:50%; background:radial-gradient(circle at 38% 32%,#fffdf4,#d8c294); box-shadow:0 0 14px rgba(255,240,200,.55)}
+.af{position:absolute; left:11%; top:11%; width:29.5%; aspect-ratio:1; z-index:2;
+  opacity:calc(var(--f,0) * var(--f,0)); transform:scale(calc(1.3 - var(--f,0) * .3))}
+.af span{position:absolute; width:24%; height:24%; border:2.5px solid #ffd60a}
+.af span:nth-child(1){left:0; top:0; border-right:0; border-bottom:0}
+.af span:nth-child(2){right:0; top:0; border-left:0; border-bottom:0}
+.af span:nth-child(3){left:0; bottom:0; border-right:0; border-top:0}
+.af span:nth-child(4){right:0; bottom:0; border-left:0; border-top:0}
+.fmeta{position:absolute; left:0; right:0; bottom:0; z-index:3; padding:16px 18px;
+  display:flex; justify-content:space-between; font-size:12px; color:#f0f0f3;
+  background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.fmeta b{font-weight:600}
+
+.fin{padding:clamp(84px,13vh,160px) 0; text-align:center}
+.fin .row{display:flex; gap:14px; justify-content:center; margin-top:28px}
+.fin .row button{width:44px; height:44px; border-radius:50%; padding:0; border:2px solid transparent;
+  box-shadow:0 4px 12px rgba(0,0,0,.22); transition:transform .3s var(--e), border-color .3s}
+.fin .row button:hover{transform:scale(1.1)}
+.fin .row button[aria-pressed="true"]{border-color:var(--ink); transform:scale(1.1)}
+.fin .nm{margin-top:22px; font-size:clamp(17px,1.9vw,22px); font-weight:600; min-height:1.4em}
+.fin .ip{--w:min(clamp(180px,22vw,250px), 44svh); margin-top:34px; margin-inline:auto}
+
+.sp{padding:clamp(84px,13vh,160px) 0}
+.tb{border-top:1px solid var(--hair)}
+.tb dl{display:grid; grid-template-columns:210px 1fr; padding:20px 2px; border-bottom:1px solid var(--hair); align-items:baseline}
+.tb dt{font-size:14px; color:var(--gray)}
+.tb dd{font-size:clamp(15px,1.5vw,17.5px); font-weight:500}
+@media(max-width:620px){.tb dl{grid-template-columns:1fr; gap:5px}}
+.price{text-align:center; margin-top:clamp(46px,6vw,74px); display:grid; gap:12px; justify-items:center}
+.note{font-size:12px; line-height:1.7; color:#86868b; padding:28px 0}
+.note ol{padding-left:16px; display:grid; gap:4px}
+footer{background:var(--mist); padding:36px 0 52px; font-size:12px; color:#6e6e73; line-height:1.85}
+footer .fl{display:flex; gap:20px; flex-wrap:wrap; margin-bottom:14px}
+footer .fl a{color:#424245}
+footer .fl a:hover{text-decoration:underline}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important}
+  .hero .kk,.hero h1,.hero .tg,.hero .ls,.hero .st{opacity:1}
+  .zg .cl{opacity:1 !important; transform:none !important}
+  .close .stack{filter:none; transform:none}
+  .af{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="gn">
+  <b>iPhone 17 Pro</b>
+  <nav>
+    <a href="#display">디스플레이</a>
+    <a href="#camera">카메라</a>
+    <a href="#finish">마감</a>
+    <a href="#specs">사양</a>
+  </nav>
+  <a class="buy" href="#specs">구입하기</a>
+</div>
+
+<section class="hero" id="top">
+  <div class="rim" aria-hidden="true"></div>
+  <p class="kk">새로운</p>
+  <h1>iPhone 17 Pro</h1>
+  <p class="tg">티타늄. 그 이상.</p>
+  <div class="ls">
+    <a class="lk" href="#display">자세히 보기</a>
+    <a class="lk" href="#specs">구입하기</a>
+  </div>
+  <div class="st" id="heroSt">
+    <div class="ip on-dark" aria-label="iPhone 17 Pro 전면">
+      <div class="gl">
+        <div class="pw"></div>
+        <div class="di"></div>
+        <div class="lo">
+          <div style="text-align:center"><div class="tm">9:41</div><div class="dt">8월 20일 목요일</div></div>
+          <div class="hb"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="zig" id="display">
+  <div class="pad zg" data-zig>
+    <div class="cl a tx">
+      <h2 class="hd">눈이 편한 쪽으로.<br>계속.</h2>
+      <p class="p">1Hz까지 내려가는 ProMotion. 실내에서는 1nit까지 어두워지고, 한낮에는 2,000nit까지 밝아집니다.</p>
+      <a class="lk" href="#specs">사양 전체 보기</a>
+    </div>
+    <div class="cl b vz">
+      <div class="ip" aria-label="iPhone 17 Pro 디스플레이">
+        <div class="gl">
+          <div class="pw"></div>
+          <div class="di"></div>
+          <div class="lo">
+            <div style="text-align:center"><div class="tm">9:41</div><div class="dt">8월 20일 목요일</div></div>
+            <div class="hb"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="zig dark" id="camera" data-focus>
+  <div class="pad zg" data-zig>
+    <div class="cl a vz order-v">
+      <div class="close" aria-label="카메라 시스템 클로즈업">
+        <div class="stack">
+          <div class="plate"><i></i><i></i><i></i><b></b></div>
+        </div>
+        <div class="af" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="fmeta"><span>48MP Fusion</span><b>AF LOCKED</b></div>
+      </div>
+    </div>
+    <div class="cl b tx">
+      <h2 class="hd">주머니 속에 담은<br>프로 카메라.</h2>
+      <p class="p">48MP Fusion, 48MP 초광각, 48MP 5배 망원. 빛이 적은 곳에서도 색이 무너지지 않습니다.</p>
+      <a class="lk" href="#specs">카메라 사양 보기</a>
+    </div>
+  </div>
+</section>
+
+<section class="fin mist" id="finish">
+  <div class="pad">
+    <h2 class="hd">네 가지 마감.</h2>
+    <p class="p" style="margin-inline:auto; text-align:center">브러시드 티타늄 위에 입힌 색. 각도가 바뀌면 결도 바뀝니다.</p>
+    <div class="nm" id="nm">내추럴 티타늄</div>
+    <div class="row" id="row" role="group" aria-label="마감 선택"></div>
+    <div class="ip rear" id="finPhone" aria-label="선택한 마감 미리보기">
+      <div class="gl">
+        <div class="pl"><u></u><u></u><u></u><s></s><em></em></div>
+        <div class="mg"></div>
+        <div class="ap">iPhone</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sp" id="specs">
+  <div class="pad">
+    <h2 class="hd" style="text-align:center; margin-bottom:clamp(34px,5vw,54px)">사양</h2>
+    <div class="tb">
+      <dl><dt>디스플레이</dt><dd>6.3형 Super Retina XDR · ProMotion 1–120Hz · 상시 표시</dd></dl>
+      <dl><dt>칩</dt><dd>A19 Pro · 6코어 CPU · 6코어 GPU · 16코어 Neural Engine</dd></dl>
+      <dl><dt>카메라</dt><dd>48MP Fusion · 48MP 초광각 · 48MP 5배 망원 (120mm)</dd></dl>
+      <dl><dt>비디오</dt><dd>4K 120fps Dolby Vision · ProRes RAW</dd></dl>
+      <dl><dt>저장 용량</dt><dd>256GB · 512GB · 1TB · 2TB</dd></dl>
+      <dl><dt>배터리</dt><dd>최대 33시간 비디오 재생<sup>1</sup></dd></dl>
+      <dl><dt>소재 · 크기</dt><dd>티타늄 프레임 · 149.6 × 71.5 × 8.25mm · 199g</dd></dl>
+      <dl><dt>방수방진 · 단자</dt><dd>IP68 · USB-C (최대 10Gb/s)</dd></dl>
+    </div>
+    <div class="price">
+      <div style="font-size:clamp(22px,3vw,34px); font-weight:600; letter-spacing:-.026em">1,550,000원부터</div>
+      <p class="p" style="margin-top:2px; text-align:center">또는 24개월 할부 시 월 64,583원부터<sup>2</sup></p>
+      <a class="buy" href="#top" style="margin-top:8px">구입하기</a>
+    </div>
+  </div>
+</section>
+
+<div class="pad note">
+  <ol>
+    <li>배터리 사용 시간은 사용 환경과 설정에 따라 달라집니다.</li>
+    <li>할부 금액은 판매처와 조건에 따라 달라질 수 있습니다.</li>
+  </ol>
+</div>
+
+<footer>
+  <div class="pad">
+    <div class="fl"><a href="#display">디스플레이</a><a href="#camera">카메라</a><a href="#finish">마감</a><a href="#specs">사양</a></div>
+    <p>개인 학습용으로 만든 페이지입니다. 사양과 가격은 실제와 다르며, Apple과 iPhone은 각 소유자의 상표입니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+
+  var heroSt = document.getElementById('heroSt');
+  var focusSec = document.querySelector('[data-focus]');
+  var ticking = false;
+
+  function frame(){
+    ticking = false;
+    if(reduce) return;
+    var y = window.pageYOffset;
+
+    if(heroSt && y < innerHeight * 1.3){
+      var k = clamp(y / innerHeight, 0, 1);
+      heroSt.style.transform = 'translateY(' + (y * 0.15) + 'px) scale(' + (1 - k * 0.07) + ')';
+      heroSt.style.opacity = String(clamp(1 - y / (innerHeight * 0.92), 0, 1));
+    }
+
+    if(focusSec){
+      var r = focusSec.getBoundingClientRect();
+      var span = r.height + innerHeight;
+      var raw = (innerHeight - r.top) / span;
+      var f = clamp((raw - 0.22) / 0.42, 0, 1);
+      focusSec.style.setProperty('--f', f.toFixed(3));
+    }
+  }
+  function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onScroll);
+  addEventListener('load', onScroll);
+
+  var zio = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('go');
+      zio.unobserve(e.target);
+    });
+  }, {threshold:.2, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('[data-zig]').forEach(function(el){ zio.observe(el); });
+
+  var FIN = [
+    {n:'내추럴 티타늄', t:'linear-gradient(122deg,#c9c7c2,#76746f 32%,#a7a5a0 56%,#5e5c58 78%,#d3d1cc)', d:'linear-gradient(135deg,#d6d4cf,#75736e)'},
+    {n:'블랙 티타늄',   t:'linear-gradient(122deg,#5b5c61,#1c1d21 32%,#3e3f45 56%,#151619 78%,#66676d)', d:'linear-gradient(135deg,#6a6b71,#16171b)'},
+    {n:'화이트 티타늄', t:'linear-gradient(122deg,#f3f3f5,#babac0 32%,#e3e3e6 56%,#a4a4a9 78%,#fbfbfc)', d:'linear-gradient(135deg,#fafafb,#b0b0b5)'},
+    {n:'데저트 티타늄', t:'linear-gradient(122deg,#e3caa7,#9b7e58 32%,#c8ac85 56%,#806540 78%,#f0ddc0)', d:'linear-gradient(135deg,#efdcbf,#8d7050)'}
+  ];
+  var row = document.getElementById('row');
+  var nm = document.getElementById('nm');
+  var finPhone = document.getElementById('finPhone');
+  function pick(i){
+    finPhone.style.setProperty('--ti', FIN[i].t);
+    nm.textContent = FIN[i].n;
+    [].slice.call(row.children).forEach(function(b, k){
+      b.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+    });
+  }
+  FIN.forEach(function(f, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.style.background = f.d; b.setAttribute('aria-label', f.n);
+    b.addEventListener('click', function(){ pick(i); });
+    row.appendChild(b);
+  });
+  pick(0);
+
+  frame();
+})();
+</script>
+</body>
+</html>
+
